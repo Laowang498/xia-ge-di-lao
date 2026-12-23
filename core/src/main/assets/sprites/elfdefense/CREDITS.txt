@@ -1,0 +1,21 @@
+家园防御塔复用的「精灵保卫战」参考工程像素素材（均为本模组自绘，非外部素材）。
+
+tower_arrow.png    弓兵塔塔身（109×78/帧，每级 1 待机 + 8 攻击，共 3 级）
+tower_mage.png     魔法塔塔身（108×91/帧，每级 1 待机 + 13 攻击，共 3 级）
+tower_barracks.png 兵营塔身（111×89/帧，每级 1 待机 + 7 攻击，共 3 级）
+tower_spear.png    投矛塔塔身（200×300/帧，3 个等级各 1 静态帧）
+tower_crystal.png  破损水晶塔塔身（480×460/帧，3 个等级）
+tower_cannon.png   普通炮塔塔身（123×114/帧，每级 1 待机 + 35 攻击，共 3 级）
+proj_cannon.png    普通炮塔炮弹弹丸
+fx_puff.png        普通炮塔烟尘尾迹
+spear_unit.png     投矛手（85×55/帧，每级 4 帧：待机/蓄力/掷出/收势）
+soldier.png        兵营发条士兵（52×34/帧，每级 23 帧：待机/行走/攻击/倒地）
+proj_spear.png     长矛弹丸
+proj_arrow.png     箭矢弹丸
+laser.png          水晶塔激光束
+fx_spark.png       炮口火光 / 蓄力光点
+proj_ice.png       水晶蓄力光点
+
+音效（sounds/elfdefense/）：
+cannon_shot.ogg    普通炮塔开火
+cannon_boom.ogg    普通炮塔爆炸

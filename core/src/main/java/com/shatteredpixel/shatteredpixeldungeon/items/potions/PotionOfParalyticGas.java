@@ -1,0 +1,61 @@
+/*
+ * Pixel Dungeon
+ * Copyright (C) 2012-2015 Oleg Dolya
+ *
+ * Shattered Pixel Dungeon
+ * Copyright (C) 2014-2026 Evan Debenham
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.items.potions;
+
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ParalyticGas;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+import com.watabou.noosa.audio.Sample;
+
+public class PotionOfParalyticGas extends Potion {
+
+	{
+		icon = ItemSpriteSheet.Icons.POTION_PARAGAS;
+	}
+
+	@Override
+	public void shatter( int cell ) {
+
+		splash( cell );
+		if (Dungeon.level.heroFOV[cell]) {
+			identify();
+
+			Sample.INSTANCE.play( Assets.Sounds.SHATTER );
+			Sample.INSTANCE.play( Assets.Sounds.GAS );
+		}
+
+		//词条挑战：药水效果增幅（麻痹毒气类延长持续时间）；女巫被动 ×1.5
+		Blob gas = Blob.seed( cell, Math.round(1000 * com.shatteredpixel.shatteredpixeldungeon.items.affix.AffixStats.potionMultiplier()
+				* com.shatteredpixel.shatteredpixeldungeon.actors.necromancer.NecromancerTalentFuncs.witchPotionMult()), ParalyticGas.class );
+		//药水来源标记：宝可梦模式下这团麻痹气体不伤玩家自己的宠物
+		gas.markPotionSourced();
+		GameScene.add( gas );
+	}
+	
+	@Override
+	public int value() {
+		return isKnown() ? 40 * quantity : super.value();
+	}
+}

@@ -1,0 +1,99 @@
+# Built application files
+*.apk
+
+# Files for the Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Gradle build files
+.gradle/
+build/
+release/
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+#intellij project files
+*.iml
+*.idea
+
+# 分发产物（jar/apk 各 100MB+，可由源码重建）
+dist/
+
+# 本地构建缓存与临时校验产物
+tools/gradle-user-home/
+tools/_javac_check/
+tools/_bolt_probe/
+tools/_javac_args*.txt
+tools/_msg_check_out.txt
+tools/_deps/
+
+# 第三方工具：pixelfx 像素特效库（MIT，仅本地安装，不纳入版本库）
+tools/pixelfx/
+
+# 构建日志与手工备份快照
+buildlog*.txt
+backup/
+
+# eclipse 风格编译输出目录（含历史手工备份 .bak）
+core/bin/
+SPD-classes/bin/
+*.bak*
+
+# Python 缓存
+__pycache__/
+
+# 根目录临时预览/校验产物（美术审核中间帧、脚本运行输出）
+/_preview_frame_*.png
+/_preview_huntress.*
+/_run_shark_*.txt
+/_art_review_*.png
+
+# 检测口实时日志（调试期间产物）
+/_spd_debug_logcat.txt
+
+# 统计报表：OSS 凭证与下载的匿名统计数据
+.env
+telemetry_data/
+
+# 本地桌面验证运行目录与测试存档（-Duser.home 指向的临时家目录）
+/.runtime-home*/
+/.test-home/
+
+# 本地 Gradle 分发/用户目录与临时校验产物
+/.gradle-local-dist/
+/.gradle-user-home/
+/._tmp_checks/
+
+# 运行时崩溃/调试日志与 javac 参数文件
+/debug.log
+/hs_err_pid*.log
+/javac.*.args
+tools/pokemon-check/*.args
+
+# 运行时内容包与本地数据（海报/音乐包、进攻档案、隔离构建临时目录）
+/temp/
+/.lwjgl/
+/raid/
+/posterpack/
+/musicpack/
+/统计报表/
+/build_compile_log.txt
+/build_log.txt
+/tools/_build_deploy.log
+
+# Local browser/export caches and review workspaces
+/.codex-bm25/
+/.screenshots/
+/build_icon_preview/
+/_art_review/
+/_美术审核/
+/素材候选/
+/虾哥地牢百科_1216/
+/debug_*.log.txt
+/run_out*.txt
+/run_err*.txt
+art_review/**/offline_*_profile/
+art_review/**/runtime/

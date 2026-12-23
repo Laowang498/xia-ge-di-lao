@@ -1,0 +1,2283 @@
+{
+"version": 1,
+"width": 24,
+"height": 26,
+"rows": [
+	"gggggggggggggggggggggggg",
+	"gggggggggggggggggggggggg",
+	"gggggggggggggggggggggggg",
+	"gggggggggggggggggggggggg",
+	"ggggggggggrrrggggggggggg",
+	"ggggggggggrrrggggggggggg",
+	"ggrrrgggggrrrggggggrrrgg",
+	"ggrrrgggggrrrggggggrrrgg",
+	"ggrrrgggggrrrgggggrrrrgg",
+	"ggrrrrggggrrrggggrrrrggg",
+	"gggrrrrgggrrrgggrrrrgggg",
+	"ggggrrrrggrrrggrrrrggggg",
+	"ggggggrrggrrrggrrrgggggg",
+	"ggggggrrrrrrrrrrrggggggg",
+	"ggggggrrrrrrrrrrrggggggg",
+	"ggggggrrrgrrrgrrrggggggg",
+	"gggggrrrrgrrrgrrrggggggg",
+	"gggggrrrrgrrrgrrrggggggg",
+	"gggggrrrrrrrrrrrrggggggg",
+	"gggggrrrrrrrrrrrrggggggg",
+	"gggggrrrrgggggrrrggggggg",
+	"gggggrrrrgggggrrrggggggg",
+	"gggggrrrrgggggrrrggggggg",
+	"gggggrrrrgggggrrrggggggg",
+	"gggggrrrrgggggrrrggggggg",
+	"gggggrrrrgggggrrrggggggg"
+],
+"waterRows": [
+	"000000000000000000000000",
+	"000000000000000000000000",
+	"000000000000000000000000",
+	"000000000000000000000000",
+	"000000000000000000000000",
+	"000000000000000000000000",
+	"000000000000000000000000",
+	"000000000000000000000000",
+	"000000000000000000000000",
+	"000000000000000000000000",
+	"000000000000000000000000",
+	"000000000000000000000000",
+	"000000000000000000000000",
+	"000000000011100000000000",
+	"000000111011101110000000",
+	"000000111011101110000000",
+	"000000111011101110000000",
+	"000000111011101110000000",
+	"000000111011101110000000",
+	"000000111000001110000000",
+	"000000000000000000000000",
+	"000000000000000000000000",
+	"000000000000000000000000",
+	"000000000000000000000000",
+	"000000000000000000000000",
+	"000000000000000000000000"
+],
+"spots": [
+	[ 5, 8 ],
+	[ 17, 8 ],
+	[ 4, 20 ],
+	[ 13, 20 ],
+	[ 17, 20 ],
+	[ 4, 17 ],
+	[ 17, 17 ],
+	[ 9, 20 ],
+	[ 8, 12 ],
+	[ 14, 12 ],
+	[ 9, 21 ],
+	[ 13, 21 ],
+	[ 11, 20 ],
+	[ 9, 17 ],
+	[ 13, 17 ]
+],
+"entrances": [
+	{
+		"x": 0,
+		"y": 2,
+		"side": "left",
+		"target": -1,
+		"model": "portal",
+		"waves": [
+			{
+				"normal": 15,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			},
+			{
+				"normal": 15,
+				"fast": 6,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 4,
+				"interval": 35,
+				"order": "0123456789"
+			},
+			{
+				"normal": 15,
+				"fast": 10,
+				"heavy": 1,
+				"crab": 2,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 60,
+				"order": "0123456789"
+			},
+			{
+				"normal": 25,
+				"fast": 5,
+				"heavy": 5,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 75,
+				"order": "0123456789"
+			},
+			{
+				"normal": 15,
+				"fast": 9,
+				"heavy": 3,
+				"crab": 0,
+				"guard": 2,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 95,
+				"order": "0123456789"
+			},
+			{
+				"normal": 0,
+				"fast": 15,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 6,
+				"elite": 0,
+				"slime": 6,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 75,
+				"order": "0123456789"
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 9,
+				"giantSlime": 3,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 70,
+				"order": "0123456789"
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 9,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 9,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 90,
+				"order": "0123456789"
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 3,
+				"crab": 0,
+				"guard": 6,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 3,
+				"snake": 0,
+				"interval": 100,
+				"order": "0123456789"
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			}
+		]
+	},
+	{
+		"x": 23,
+		"y": 2,
+		"side": "right",
+		"target": -1,
+		"model": "portal",
+		"waves": [
+			{
+				"normal": 15,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 5,
+				"interval": 20,
+				"order": "0123456789"
+			},
+			{
+				"normal": 13,
+				"fast": 6,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 5,
+				"interval": 35,
+				"order": "0123456789"
+			},
+			{
+				"normal": 15,
+				"fast": 10,
+				"heavy": 0,
+				"crab": 2,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 60,
+				"order": "0123456789"
+			},
+			{
+				"normal": 20,
+				"fast": 9,
+				"heavy": 5,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 75,
+				"order": "0123456789"
+			},
+			{
+				"normal": 15,
+				"fast": 9,
+				"heavy": 3,
+				"crab": 3,
+				"guard": 2,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 90,
+				"order": "0123456789"
+			},
+			{
+				"normal": 0,
+				"fast": 15,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 6,
+				"elite": 0,
+				"slime": 6,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 75,
+				"order": "0123456789"
+			},
+			{
+				"normal": 35,
+				"fast": 9,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 70,
+				"order": "0123456789"
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 6,
+				"guard": 0,
+				"elite": 0,
+				"slime": 15,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 90,
+				"order": "0123456789"
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 3,
+				"crab": 0,
+				"guard": 3,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 6,
+				"snake": 0,
+				"interval": 100,
+				"order": "0123456789"
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 10,
+				"elite": 1,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 6,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			}
+		]
+	}
+],
+"entrance": {
+	"x": 0,
+	"y": 2,
+	"side": "left"
+},
+"exits": [
+	{
+		"x": 6,
+		"y": 25
+	},
+	{
+		"x": 15,
+		"y": 25
+	}
+],
+"exit": {
+	"x": 6,
+	"y": 25
+},
+"deco": [
+	{
+		"x": 8,
+		"y": 3,
+		"type": "walltopb"
+	},
+	{
+		"x": 7,
+		"y": 3,
+		"type": "walltopb"
+	},
+	{
+		"x": 6,
+		"y": 3,
+		"type": "walltopb"
+	},
+	{
+		"x": 5,
+		"y": 3,
+		"type": "walltopb"
+	},
+	{
+		"x": 16,
+		"y": 3,
+		"type": "walltopb"
+	},
+	{
+		"x": 17,
+		"y": 3,
+		"type": "walltopb"
+	},
+	{
+		"x": 22,
+		"y": 3,
+		"type": "walltopb"
+	},
+	{
+		"x": 23,
+		"y": 3,
+		"type": "walltopb"
+	},
+	{
+		"x": 15,
+		"y": 3,
+		"type": "walltopb"
+	},
+	{
+		"x": 23,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 22,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 21,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 20,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 19,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 18,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 17,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 16,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 15,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 14,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 7,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 6,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 5,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 4,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 3,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 2,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 1,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 0,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 3,
+		"y": 4,
+		"type": "wallblock"
+	},
+	{
+		"x": 3,
+		"y": 3,
+		"type": "wallblock"
+	},
+	{
+		"x": 3,
+		"y": 5,
+		"type": "wallblock"
+	},
+	{
+		"x": 20,
+		"y": 3,
+		"type": "wallblock"
+	},
+	{
+		"x": 20,
+		"y": 4,
+		"type": "wallblock"
+	},
+	{
+		"x": 20,
+		"y": 5,
+		"type": "wallblock"
+	},
+	{
+		"x": 14,
+		"y": 3,
+		"type": "walltopb"
+	},
+	{
+		"x": 3,
+		"y": 13,
+		"type": "tent"
+	},
+	{
+		"x": 2,
+		"y": 14,
+		"type": "tent"
+	},
+	{
+		"x": 4,
+		"y": 14,
+		"type": "tent"
+	},
+	{
+		"x": 18,
+		"y": 13,
+		"type": "tent"
+	},
+	{
+		"x": 17,
+		"y": 14,
+		"type": "tent"
+	},
+	{
+		"x": 19,
+		"y": 14,
+		"type": "tent"
+	},
+	{
+		"x": 3,
+		"y": 14,
+		"type": "campfire"
+	},
+	{
+		"x": 18,
+		"y": 14,
+		"type": "campfire"
+	},
+	{
+		"x": 2,
+		"y": 13,
+		"type": "chest"
+	},
+	{
+		"x": 19,
+		"y": 13,
+		"type": "chest"
+	},
+	{
+		"x": 4,
+		"y": 13,
+		"type": "chest"
+	},
+	{
+		"x": 17,
+		"y": 13,
+		"type": "chest"
+	},
+	{
+		"x": 10,
+		"y": 3,
+		"type": "gateb",
+		"dir": 0,
+		"trigger": "wave",
+		"value": 4,
+		"waves": [
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			},
+			{
+				"normal": 13,
+				"fast": 5,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			},
+			{
+				"normal": 15,
+				"fast": 7,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			},
+			{
+				"normal": 12,
+				"fast": 5,
+				"heavy": 1,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			},
+			{
+				"normal": 15,
+				"fast": 9,
+				"heavy": 2,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 6,
+				"guard": 0,
+				"elite": 0,
+				"slime": 3,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			},
+			{
+				"normal": 0,
+				"fast": 10,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			},
+			{
+				"normal": 0,
+				"fast": 9,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 3,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 6,
+				"elite": 1,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			}
+		]
+	},
+	{
+		"x": 11,
+		"y": 3,
+		"type": "gateb",
+		"dir": 0,
+		"trigger": "wave",
+		"value": 4,
+		"waves": [
+			{
+				"normal": 10,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			},
+			{
+				"normal": 13,
+				"fast": 5,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			},
+			{
+				"normal": 15,
+				"fast": 7,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			},
+			{
+				"normal": 12,
+				"fast": 5,
+				"heavy": 5,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			},
+			{
+				"normal": 15,
+				"fast": 9,
+				"heavy": 7,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			}
+		]
+	},
+	{
+		"x": 12,
+		"y": 3,
+		"type": "gateb",
+		"dir": 0,
+		"trigger": "wave",
+		"value": 4,
+		"waves": [
+			{
+				"normal": 10,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			},
+			{
+				"normal": 13,
+				"fast": 5,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			},
+			{
+				"normal": 15,
+				"fast": 7,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			},
+			{
+				"normal": 12,
+				"fast": 5,
+				"heavy": 5,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			},
+			{
+				"normal": 15,
+				"fast": 9,
+				"heavy": 7,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"interval": 20,
+				"order": "0123456789"
+			}
+		]
+	},
+	{
+		"x": 0,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 1,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 2,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 3,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 4,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 5,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 6,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 7,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 10,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 11,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 12,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 14,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 15,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 16,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 17,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 18,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 19,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 20,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 21,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 22,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 23,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 23,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 22,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 21,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 20,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 19,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 18,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 17,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 16,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 15,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 14,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 12,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 11,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 10,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 7,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 6,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 5,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 4,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 3,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 2,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 1,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 0,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 8,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 8,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 2,
+		"y": 3,
+		"type": "walltopb"
+	},
+	{
+		"x": 1,
+		"y": 3,
+		"type": "walltopb"
+	},
+	{
+		"x": 0,
+		"y": 3,
+		"type": "walltopb"
+	},
+	{
+		"x": 8,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 9,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 10,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 11,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 12,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 13,
+		"y": 0,
+		"type": "walltopb"
+	},
+	{
+		"x": 18,
+		"y": 3,
+		"type": "walltopb"
+	},
+	{
+		"x": 19,
+		"y": 3,
+		"type": "walltopb"
+	},
+	{
+		"x": 9,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 9,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 13,
+		"y": 1,
+		"type": "floorbrick"
+	},
+	{
+		"x": 13,
+		"y": 2,
+		"type": "floorbrick"
+	},
+	{
+		"x": 9,
+		"y": 3,
+		"type": "walltopb"
+	},
+	{
+		"x": 13,
+		"y": 3,
+		"type": "walltopb"
+	},
+	{
+		"x": 4,
+		"y": 3,
+		"type": "mushroom"
+	},
+	{
+		"x": 21,
+		"y": 3,
+		"type": "bush"
+	},
+	{
+		"x": 2,
+		"y": 4,
+		"type": "tree"
+	},
+	{
+		"x": 4,
+		"y": 4,
+		"type": "flower"
+	},
+	{
+		"x": 8,
+		"y": 4,
+		"type": "rock"
+	},
+	{
+		"x": 15,
+		"y": 4,
+		"type": "tree"
+	},
+	{
+		"x": 16,
+		"y": 4,
+		"type": "deadtree"
+	},
+	{
+		"x": 17,
+		"y": 4,
+		"type": "tree"
+	},
+	{
+		"x": 18,
+		"y": 4,
+		"type": "rock"
+	},
+	{
+		"x": 19,
+		"y": 4,
+		"type": "mushroom"
+	},
+	{
+		"x": 22,
+		"y": 4,
+		"type": "flower"
+	},
+	{
+		"x": 0,
+		"y": 5,
+		"type": "bush"
+	},
+	{
+		"x": 2,
+		"y": 5,
+		"type": "fence"
+	},
+	{
+		"x": 4,
+		"y": 5,
+		"type": "mushroom"
+	},
+	{
+		"x": 6,
+		"y": 5,
+		"type": "bush"
+	},
+	{
+		"x": 7,
+		"y": 5,
+		"type": "deadtree"
+	},
+	{
+		"x": 8,
+		"y": 5,
+		"type": "rock"
+	},
+	{
+		"x": 13,
+		"y": 5,
+		"type": "ruin"
+	},
+	{
+		"x": 15,
+		"y": 5,
+		"type": "bush"
+	},
+	{
+		"x": 16,
+		"y": 5,
+		"type": "flower"
+	},
+	{
+		"x": 19,
+		"y": 5,
+		"type": "rock"
+	},
+	{
+		"x": 21,
+		"y": 5,
+		"type": "mushroom"
+	},
+	{
+		"x": 22,
+		"y": 5,
+		"type": "flower"
+	},
+	{
+		"x": 5,
+		"y": 6,
+		"type": "bush"
+	},
+	{
+		"x": 7,
+		"y": 6,
+		"type": "tree"
+	},
+	{
+		"x": 8,
+		"y": 6,
+		"type": "bush"
+	},
+	{
+		"x": 14,
+		"y": 6,
+		"type": "bush"
+	},
+	{
+		"x": 15,
+		"y": 6,
+		"type": "ruin"
+	},
+	{
+		"x": 22,
+		"y": 6,
+		"type": "deadtree"
+	},
+	{
+		"x": 7,
+		"y": 7,
+		"type": "tree"
+	},
+	{
+		"x": 15,
+		"y": 7,
+		"type": "deadtree"
+	},
+	{
+		"x": 17,
+		"y": 7,
+		"type": "tree"
+	},
+	{
+		"x": 18,
+		"y": 7,
+		"type": "deadtree"
+	},
+	{
+		"x": 22,
+		"y": 7,
+		"type": "bush"
+	},
+	{
+		"x": 7,
+		"y": 8,
+		"type": "bush"
+	},
+	{
+		"x": 8,
+		"y": 8,
+		"type": "deadtree"
+	},
+	{
+		"x": 9,
+		"y": 8,
+		"type": "flower"
+	},
+	{
+		"x": 15,
+		"y": 8,
+		"type": "ruin"
+	},
+	{
+		"x": 16,
+		"y": 8,
+		"type": "mushroom"
+	},
+	{
+		"x": 22,
+		"y": 8,
+		"type": "fence"
+	},
+	{
+		"x": 23,
+		"y": 8,
+		"type": "rock"
+	},
+	{
+		"x": 6,
+		"y": 9,
+		"type": "bush"
+	},
+	{
+		"x": 7,
+		"y": 9,
+		"type": "bush"
+	},
+	{
+		"x": 8,
+		"y": 9,
+		"type": "tree"
+	},
+	{
+		"x": 13,
+		"y": 9,
+		"type": "rock"
+	},
+	{
+		"x": 15,
+		"y": 9,
+		"type": "bush"
+	},
+	{
+		"x": 16,
+		"y": 9,
+		"type": "fence"
+	},
+	{
+		"x": 22,
+		"y": 9,
+		"type": "fence"
+	},
+	{
+		"x": 23,
+		"y": 9,
+		"type": "flower"
+	},
+	{
+		"x": 1,
+		"y": 10,
+		"type": "mushroom"
+	},
+	{
+		"x": 7,
+		"y": 10,
+		"type": "rock"
+	},
+	{
+		"x": 9,
+		"y": 10,
+		"type": "fence"
+	},
+	{
+		"x": 13,
+		"y": 10,
+		"type": "fence"
+	},
+	{
+		"x": 15,
+		"y": 10,
+		"type": "deadtree"
+	},
+	{
+		"x": 22,
+		"y": 10,
+		"type": "rock"
+	},
+	{
+		"x": 23,
+		"y": 10,
+		"type": "fence"
+	},
+	{
+		"x": 3,
+		"y": 11,
+		"type": "deadtree"
+	},
+	{
+		"x": 8,
+		"y": 11,
+		"type": "tree"
+	},
+	{
+		"x": 9,
+		"y": 11,
+		"type": "flower"
+	},
+	{
+		"x": 13,
+		"y": 11,
+		"type": "ruin"
+	},
+	{
+		"x": 21,
+		"y": 11,
+		"type": "deadtree"
+	},
+	{
+		"x": 1,
+		"y": 12,
+		"type": "tree"
+	},
+	{
+		"x": 4,
+		"y": 12,
+		"type": "bush"
+	},
+	{
+		"x": 5,
+		"y": 12,
+		"type": "fence"
+	},
+	{
+		"x": 13,
+		"y": 12,
+		"type": "bush"
+	},
+	{
+		"x": 19,
+		"y": 12,
+		"type": "tree"
+	},
+	{
+		"x": 20,
+		"y": 12,
+		"type": "ruin"
+	},
+	{
+		"x": 22,
+		"y": 12,
+		"type": "bush"
+	},
+	{
+		"x": 0,
+		"y": 13,
+		"type": "fence"
+	},
+	{
+		"x": 5,
+		"y": 13,
+		"type": "rock"
+	},
+	{
+		"x": 21,
+		"y": 13,
+		"type": "bush"
+	},
+	{
+		"x": 22,
+		"y": 13,
+		"type": "deadtree"
+	},
+	{
+		"x": 0,
+		"y": 14,
+		"type": "tree"
+	},
+	{
+		"x": 1,
+		"y": 14,
+		"type": "fence"
+	},
+	{
+		"x": 20,
+		"y": 14,
+		"type": "tree"
+	},
+	{
+		"x": 21,
+		"y": 14,
+		"type": "fence"
+	},
+	{
+		"x": 22,
+		"y": 14,
+		"type": "tree"
+	},
+	{
+		"x": 23,
+		"y": 14,
+		"type": "fence"
+	},
+	{
+		"x": 0,
+		"y": 15,
+		"type": "ruin"
+	},
+	{
+		"x": 1,
+		"y": 15,
+		"type": "fence"
+	},
+	{
+		"x": 2,
+		"y": 15,
+		"type": "deadtree"
+	},
+	{
+		"x": 3,
+		"y": 15,
+		"type": "rock"
+	},
+	{
+		"x": 4,
+		"y": 15,
+		"type": "bush"
+	},
+	{
+		"x": 17,
+		"y": 15,
+		"type": "mushroom"
+	},
+	{
+		"x": 19,
+		"y": 15,
+		"type": "bush"
+	},
+	{
+		"x": 20,
+		"y": 15,
+		"type": "tree"
+	},
+	{
+		"x": 21,
+		"y": 15,
+		"type": "fence"
+	},
+	{
+		"x": 22,
+		"y": 15,
+		"type": "flower"
+	},
+	{
+		"x": 23,
+		"y": 15,
+		"type": "bush"
+	},
+	{
+		"x": 0,
+		"y": 16,
+		"type": "bush"
+	},
+	{
+		"x": 2,
+		"y": 16,
+		"type": "mushroom"
+	},
+	{
+		"x": 3,
+		"y": 16,
+		"type": "fence"
+	},
+	{
+		"x": 4,
+		"y": 16,
+		"type": "bush"
+	},
+	{
+		"x": 9,
+		"y": 16,
+		"type": "mushroom"
+	},
+	{
+		"x": 19,
+		"y": 16,
+		"type": "fence"
+	},
+	{
+		"x": 20,
+		"y": 16,
+		"type": "flower"
+	},
+	{
+		"x": 22,
+		"y": 16,
+		"type": "flower"
+	},
+	{
+		"x": 0,
+		"y": 17,
+		"type": "ruin"
+	},
+	{
+		"x": 1,
+		"y": 17,
+		"type": "deadtree"
+	},
+	{
+		"x": 2,
+		"y": 17,
+		"type": "mushroom"
+	},
+	{
+		"x": 19,
+		"y": 17,
+		"type": "tree"
+	},
+	{
+		"x": 22,
+		"y": 17,
+		"type": "rock"
+	},
+	{
+		"x": 19,
+		"y": 18,
+		"type": "tree"
+	},
+	{
+		"x": 20,
+		"y": 18,
+		"type": "deadtree"
+	},
+	{
+		"x": 21,
+		"y": 18,
+		"type": "fence"
+	},
+	{
+		"x": 22,
+		"y": 18,
+		"type": "bush"
+	},
+	{
+		"x": 0,
+		"y": 19,
+		"type": "fence"
+	},
+	{
+		"x": 4,
+		"y": 19,
+		"type": "tree"
+	},
+	{
+		"x": 17,
+		"y": 19,
+		"type": "mushroom"
+	},
+	{
+		"x": 20,
+		"y": 19,
+		"type": "flower"
+	},
+	{
+		"x": 21,
+		"y": 19,
+		"type": "tree"
+	},
+	{
+		"x": 23,
+		"y": 19,
+		"type": "deadtree"
+	},
+	{
+		"x": 2,
+		"y": 20,
+		"type": "tree"
+	},
+	{
+		"x": 3,
+		"y": 20,
+		"type": "deadtree"
+	},
+	{
+		"x": 19,
+		"y": 20,
+		"type": "deadtree"
+	},
+	{
+		"x": 20,
+		"y": 20,
+		"type": "deadtree"
+	},
+	{
+		"x": 0,
+		"y": 21,
+		"type": "deadtree"
+	},
+	{
+		"x": 1,
+		"y": 21,
+		"type": "flower"
+	},
+	{
+		"x": 2,
+		"y": 21,
+		"type": "mushroom"
+	},
+	{
+		"x": 4,
+		"y": 21,
+		"type": "ruin"
+	},
+	{
+		"x": 11,
+		"y": 21,
+		"type": "tree"
+	},
+	{
+		"x": 12,
+		"y": 21,
+		"type": "mushroom"
+	},
+	{
+		"x": 18,
+		"y": 21,
+		"type": "deadtree"
+	},
+	{
+		"x": 19,
+		"y": 21,
+		"type": "rock"
+	},
+	{
+		"x": 20,
+		"y": 21,
+		"type": "mushroom"
+	},
+	{
+		"x": 23,
+		"y": 21,
+		"type": "rock"
+	},
+	{
+		"x": 0,
+		"y": 22,
+		"type": "bush"
+	},
+	{
+		"x": 4,
+		"y": 22,
+		"type": "mushroom"
+	},
+	{
+		"x": 10,
+		"y": 22,
+		"type": "flower"
+	},
+	{
+		"x": 11,
+		"y": 22,
+		"type": "bush"
+	},
+	{
+		"x": 12,
+		"y": 22,
+		"type": "rock"
+	},
+	{
+		"x": 17,
+		"y": 22,
+		"type": "rock"
+	},
+	{
+		"x": 18,
+		"y": 22,
+		"type": "rock"
+	},
+	{
+		"x": 20,
+		"y": 22,
+		"type": "rock"
+	},
+	{
+		"x": 0,
+		"y": 23,
+		"type": "rock"
+	},
+	{
+		"x": 1,
+		"y": 23,
+		"type": "ruin"
+	},
+	{
+		"x": 2,
+		"y": 23,
+		"type": "bush"
+	},
+	{
+		"x": 3,
+		"y": 23,
+		"type": "mushroom"
+	},
+	{
+		"x": 4,
+		"y": 23,
+		"type": "rock"
+	},
+	{
+		"x": 9,
+		"y": 23,
+		"type": "fence"
+	},
+	{
+		"x": 10,
+		"y": 23,
+		"type": "ruin"
+	},
+	{
+		"x": 11,
+		"y": 23,
+		"type": "mushroom"
+	},
+	{
+		"x": 12,
+		"y": 23,
+		"type": "rock"
+	},
+	{
+		"x": 13,
+		"y": 23,
+		"type": "deadtree"
+	},
+	{
+		"x": 19,
+		"y": 23,
+		"type": "bush"
+	},
+	{
+		"x": 23,
+		"y": 23,
+		"type": "fence"
+	},
+	{
+		"x": 1,
+		"y": 24,
+		"type": "deadtree"
+	},
+	{
+		"x": 4,
+		"y": 24,
+		"type": "bush"
+	},
+	{
+		"x": 9,
+		"y": 24,
+		"type": "rock"
+	},
+	{
+		"x": 10,
+		"y": 24,
+		"type": "bush"
+	},
+	{
+		"x": 12,
+		"y": 24,
+		"type": "mushroom"
+	},
+	{
+		"x": 13,
+		"y": 24,
+		"type": "ruin"
+	},
+	{
+		"x": 18,
+		"y": 24,
+		"type": "bush"
+	},
+	{
+		"x": 20,
+		"y": 24,
+		"type": "ruin"
+	},
+	{
+		"x": 21,
+		"y": 24,
+		"type": "rock"
+	},
+	{
+		"x": 22,
+		"y": 24,
+		"type": "deadtree"
+	},
+	{
+		"x": 23,
+		"y": 24,
+		"type": "bush"
+	},
+	{
+		"x": 1,
+		"y": 25,
+		"type": "tree"
+	},
+	{
+		"x": 2,
+		"y": 25,
+		"type": "tree"
+	},
+	{
+		"x": 3,
+		"y": 25,
+		"type": "tree"
+	},
+	{
+		"x": 4,
+		"y": 25,
+		"type": "rock"
+	},
+	{
+		"x": 9,
+		"y": 25,
+		"type": "bush"
+	},
+	{
+		"x": 10,
+		"y": 25,
+		"type": "deadtree"
+	},
+	{
+		"x": 11,
+		"y": 25,
+		"type": "mushroom"
+	},
+	{
+		"x": 12,
+		"y": 25,
+		"type": "fence"
+	},
+	{
+		"x": 17,
+		"y": 25,
+		"type": "fence"
+	},
+	{
+		"x": 19,
+		"y": 25,
+		"type": "bush"
+	},
+	{
+		"x": 21,
+		"y": 25,
+		"type": "tree"
+	},
+	{
+		"x": 23,
+		"y": 25,
+		"type": "chest"
+	},
+	{
+		"x": 0,
+		"y": 25,
+		"type": "chest"
+	}
+],
+"hiddenRoads": [],
+"hiddenSpawns": [
+	{
+		"x": 3,
+		"y": 13,
+		"type": "GUARD",
+		"trigger": "wave",
+		"value": 10
+	},
+	{
+		"x": 2,
+		"y": 14,
+		"type": "GUARD",
+		"trigger": "wave",
+		"value": 10
+	},
+	{
+		"x": 4,
+		"y": 14,
+		"type": "GUARD",
+		"trigger": "wave",
+		"value": 10
+	},
+	{
+		"x": 18,
+		"y": 13,
+		"type": "GUARD",
+		"trigger": "wave",
+		"value": 10
+	},
+	{
+		"x": 17,
+		"y": 14,
+		"type": "GUARD",
+		"trigger": "wave",
+		"value": 10
+	},
+	{
+		"x": 19,
+		"y": 14,
+		"type": "GUARD",
+		"trigger": "wave",
+		"value": 10
+	}
+],
+"waves": [
+	{
+		"normal": 0,
+		"fast": 0,
+		"heavy": 0,
+		"crab": 0,
+		"guard": 0,
+		"elite": 0,
+		"slime": 0,
+		"giantSlime": 0,
+		"royalGuard": 0,
+		"snake": 5,
+		"interval": 20,
+		"order": "0123456789"
+	},
+	{
+		"normal": 15,
+		"fast": 0,
+		"heavy": 0,
+		"crab": 0,
+		"guard": 0,
+		"elite": 0,
+		"slime": 0,
+		"giantSlime": 0,
+		"royalGuard": 0,
+		"snake": 0,
+		"interval": 20,
+		"order": "0123456789"
+	},
+	{
+		"normal": 15,
+		"fast": 5,
+		"heavy": 0,
+		"crab": 0,
+		"guard": 0,
+		"elite": 0,
+		"slime": 0,
+		"giantSlime": 0,
+		"royalGuard": 0,
+		"snake": 0,
+		"interval": 20,
+		"order": "0123456789"
+	},
+	{
+		"normal": 0,
+		"fast": 8,
+		"heavy": 0,
+		"crab": 0,
+		"guard": 1,
+		"elite": 0,
+		"slime": 0,
+		"giantSlime": 0,
+		"royalGuard": 0,
+		"snake": 0,
+		"interval": 20,
+		"order": "0123456789"
+	},
+	{
+		"normal": 15,
+		"fast": 9,
+		"heavy": 3,
+		"crab": 0,
+		"guard": 0,
+		"elite": 0,
+		"slime": 0,
+		"giantSlime": 0,
+		"royalGuard": 0,
+		"snake": 0,
+		"interval": 20,
+		"order": "0123456789"
+	},
+	{
+		"normal": 40,
+		"fast": 0,
+		"heavy": 0,
+		"crab": 0,
+		"guard": 0,
+		"elite": 0,
+		"slime": 0,
+		"giantSlime": 0,
+		"royalGuard": 0,
+		"snake": 0,
+		"interval": 20,
+		"order": "0123456789"
+	},
+	{
+		"normal": 0,
+		"fast": 0,
+		"heavy": 0,
+		"crab": 0,
+		"guard": 0,
+		"elite": 0,
+		"slime": 0,
+		"giantSlime": 0,
+		"royalGuard": 0,
+		"snake": 0,
+		"interval": 20,
+		"order": "0123456789"
+	},
+	{
+		"normal": 10,
+		"fast": 0,
+		"heavy": 0,
+		"crab": 0,
+		"guard": 0,
+		"elite": 0,
+		"slime": 0,
+		"giantSlime": 0,
+		"royalGuard": 0,
+		"snake": 0,
+		"interval": 20,
+		"order": "0123456789"
+	},
+	{
+		"normal": 10,
+		"fast": 0,
+		"heavy": 0,
+		"crab": 0,
+		"guard": 0,
+		"elite": 0,
+		"slime": 0,
+		"giantSlime": 0,
+		"royalGuard": 0,
+		"snake": 0,
+		"interval": 20,
+		"order": "0123456789"
+	},
+	{
+		"normal": 0,
+		"fast": 0,
+		"heavy": 0,
+		"crab": 0,
+		"guard": 6,
+		"elite": 1,
+		"slime": 0,
+		"giantSlime": 0,
+		"royalGuard": 6,
+		"snake": 0,
+		"interval": 20,
+		"order": "0123456789"
+	}
+],
+"startGold": 300,
+"startLives": 20
+}

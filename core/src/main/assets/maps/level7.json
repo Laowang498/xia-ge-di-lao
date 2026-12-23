@@ -1,0 +1,2599 @@
+{
+"version": 1,
+"width": 34,
+"height": 18,
+"rows": [
+	"ssssssssssssssssssssssssssssssssss",
+	"rrrrrrrrrrrrssssssssssssssssssrrrr",
+	"rrrrrrrrrrrrrssssssssssssssssrrrrr",
+	"sssssssssssrrrssssssssssssssrrrsss",
+	"ssssssssssssrrrssssssssssssrrrssss",
+	"sssssssssssssrrrssssssssssrrrsssss",
+	"ssssssssssssssrrsssssssssrrrssssss",
+	"rrrrrrrrrrrrrrrrrrrrrrrrrrrsssssss",
+	"rrrrrrrrrrrrrrrrrrrrrrrrrrrsssssss",
+	"ssssssssssssssrrsssssssssrrrssssss",
+	"sssssssssssssrrrssssssssssrrrsssss",
+	"ssssssssssssrrrrsssssssssssrrrssss",
+	"sssssssssssrrrrsssssssssssssrrrsss",
+	"ssssssssssrrrrsssssssssssssssrrrrr",
+	"rrrrrrrrrrrrssssssssssssssssssrrrr",
+	"rrrrrrrrrrrsssssssssssssssssssssss",
+	"ssssssssssssssssssssssssssssssssss",
+	"ssssssssssssssssssssssssssssssssss"
+],
+"waterRows": [
+	"0000000000000000000000000000000000",
+	"0000000000000000000000000000000000",
+	"0000000000000000000000000000000000",
+	"0000000000000000000000000000000000",
+	"0000000000000000000000000000000000",
+	"0000000000000000000000000000000000",
+	"0000000000000000000000000000000000",
+	"0000000000000000111111111000000000",
+	"0000000000000000111111111000000000",
+	"0000000000000000000000000000000000",
+	"0000000000000000000000000000000000",
+	"0000000000000000000000000000000000",
+	"0000000000000000000000000000000000",
+	"0000000000000000000000000000000000",
+	"0000000000000000000000000000000000",
+	"0000000000000000000000000000000000",
+	"0000000000000000000000000000000000",
+	"0000000000000000000000000000000000"
+],
+"spots": [
+	[ 13, 6 ],
+	[ 13, 9 ],
+	[ 16, 6 ],
+	[ 16, 9 ],
+	[ 24, 6 ],
+	[ 24, 9 ],
+	[
+		27,
+		7,
+		"water",
+		"wave",
+		3
+	],
+	[
+		27,
+		8,
+		"earth",
+		"wave",
+		5
+	],
+	[ 30, 0 ],
+	[ 31, 3 ],
+	[ 31, 12 ],
+	[ 29, 14 ],
+	[ 29, 10 ],
+	[ 29, 5 ],
+	[ 20, 6 ],
+	[ 20, 9 ],
+	[ 9, 3 ],
+	[ 9, 13 ],
+	[
+		7,
+		0,
+		"gold",
+		"time",
+		0
+	],
+	[ 7, 16 ]
+],
+"entrances": [
+	{
+		"x": 0,
+		"y": 2,
+		"side": "left",
+		"target": -1,
+		"model": "ice_arch",
+		"waves": [
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 15,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 40,
+				"queue": "aaaaaaaaaaaaaaa",
+				"groups": [
+					{
+						"t": 10,
+						"n": 15,
+						"i": 2.0,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 10,
+				"frostSlime": 5,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 45,
+				"queue": "aaaaaaaaaabbbbb",
+				"groups": [
+					{
+						"t": 10,
+						"n": 10,
+						"i": 2.200000047683716,
+						"b": 3
+					},
+					{
+						"t": 11,
+						"n": 5,
+						"i": 2.0,
+						"b": 3
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 10,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 3,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 50,
+				"queue": "aaaaaaaaaaggg",
+				"groups": [
+					{
+						"t": 10,
+						"n": 10,
+						"i": 2.0,
+						"b": 1
+					},
+					{
+						"t": 16,
+						"n": 3,
+						"i": 2.0,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 10,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 60,
+				"queue": "bbbbbbbbbb",
+				"groups": [
+					{
+						"t": 11,
+						"n": 10,
+						"i": 2.5,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 6,
+				"iceSpearGoblin": 3,
+				"snowBat": 10,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 50,
+				"queue": "ffffffffffeeedddddd",
+				"groups": [
+					{
+						"t": 15,
+						"n": 10,
+						"i": 1.5,
+						"b": 3
+					},
+					{
+						"t": 14,
+						"n": 3,
+						"i": 2.299999952316284,
+						"b": 1
+					},
+					{
+						"t": 13,
+						"n": 6,
+						"i": 2.0999999046325684,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 8,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 75,
+				"queue": "dddddddd",
+				"groups": [
+					{
+						"t": 13,
+						"n": 8,
+						"i": 1.7999999523162842,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 10,
+				"giantSlime": 6,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 65,
+				"queue": "6666666666777777",
+				"groups": [
+					{
+						"t": 6,
+						"n": 10,
+						"i": 1.0,
+						"b": 1
+					},
+					{
+						"t": 7,
+						"n": 6,
+						"i": 1.7999999523162842,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 10,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 80,
+				"queue": "7777777777",
+				"groups": [
+					{
+						"t": 7,
+						"n": 10,
+						"i": 1.5,
+						"b": 2
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 12,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 80,
+				"queue": "dddddddddddd",
+				"groups": [
+					{
+						"t": 13,
+						"n": 12,
+						"i": 0.6000000238418579,
+						"b": 3
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 2,
+				"goblinGiant": 3,
+				"interval": 65,
+				"queue": "jjjii",
+				"groups": [
+					{
+						"t": 19,
+						"n": 3,
+						"i": 3.0,
+						"b": 1
+					},
+					{
+						"t": 18,
+						"n": 2,
+						"i": 2.700000047683716,
+						"b": 1
+					}
+				]
+			}
+		]
+	},
+	{
+		"x": 0,
+		"y": 8,
+		"side": "left",
+		"target": -1,
+		"model": "ice_arch",
+		"waves": [
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 15,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 40,
+				"queue": "aaaaaaaaaaaaaaa",
+				"groups": [
+					{
+						"t": 10,
+						"n": 15,
+						"i": 2.0,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 15,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 45,
+				"queue": "999999999999999",
+				"groups": [
+					{
+						"t": 9,
+						"n": 15,
+						"i": 1.600000023841858,
+						"b": 3
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 1,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 50,
+				"queue": "h",
+				"groups": [
+					{
+						"t": 17,
+						"n": 1,
+						"i": 1.100000023841858,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 25,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 60,
+				"queue": "aaaaaaaaaaaaaaaaaaaaaaaaa",
+				"groups": [
+					{
+						"t": 10,
+						"n": 25,
+						"i": 2.5,
+						"b": 3
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 50,
+				"queue": "",
+				"groups": []
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 8,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 4,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 75,
+				"queue": "33333333gggg",
+				"groups": [
+					{
+						"t": 3,
+						"n": 8,
+						"i": 2.0,
+						"b": 1
+					},
+					{
+						"t": 16,
+						"n": 4,
+						"i": 2.0,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 6,
+				"iceSlime": 0,
+				"frostSlime": 8,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 65,
+				"queue": "bbbbbbbb999999",
+				"groups": [
+					{
+						"t": 11,
+						"n": 8,
+						"i": 1.899999976158142,
+						"b": 1
+					},
+					{
+						"t": 9,
+						"n": 6,
+						"i": 1.399999976158142,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 5,
+				"albinoRat": 5,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 80,
+				"queue": "hhhhhggggg",
+				"groups": [
+					{
+						"t": 17,
+						"n": 5,
+						"i": 0.800000011920929,
+						"b": 1
+					},
+					{
+						"t": 16,
+						"n": 5,
+						"i": 0.800000011920929,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 80,
+				"queue": "",
+				"groups": []
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 7,
+				"iceSpearGoblin": 1,
+				"snowBat": 0,
+				"crystalCrab": 8,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 3,
+				"interval": 65,
+				"queue": "jjjggggggggddddddde",
+				"groups": [
+					{
+						"t": 19,
+						"n": 3,
+						"i": 3.0,
+						"b": 1
+					},
+					{
+						"t": 16,
+						"n": 8,
+						"i": 0.800000011920929,
+						"b": 1
+					},
+					{
+						"t": 13,
+						"n": 7,
+						"i": 1.899999976158142,
+						"b": 1
+					},
+					{
+						"t": 14,
+						"n": 1,
+						"i": 1.7999999523162842,
+						"b": 1
+					}
+				]
+			}
+		]
+	},
+	{
+		"x": 0,
+		"y": 15,
+		"side": "left",
+		"target": -1,
+		"model": "ice_arch",
+		"waves": [
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 15,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 40,
+				"queue": "aaaaaaaaaaaaaaa",
+				"groups": [
+					{
+						"t": 10,
+						"n": 15,
+						"i": 2.0,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 11,
+				"iceGoblin": 6,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 45,
+				"queue": "bbbbbbbbbbbcccccc",
+				"groups": [
+					{
+						"t": 11,
+						"n": 11,
+						"i": 2.0,
+						"b": 3
+					},
+					{
+						"t": 12,
+						"n": 6,
+						"i": 2.0,
+						"b": 3
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 10,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 50,
+				"queue": "cccccccccc",
+				"groups": [
+					{
+						"t": 12,
+						"n": 10,
+						"i": 2.0,
+						"b": 3
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 4,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 60,
+				"queue": "dddd",
+				"groups": [
+					{
+						"t": 13,
+						"n": 4,
+						"i": 2.0,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 15,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 50,
+				"queue": "fffffffffffffff",
+				"groups": [
+					{
+						"t": 15,
+						"n": 15,
+						"i": 1.5,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 6,
+				"iceSpearGoblin": 6,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 75,
+				"queue": "ddddddeeeeee",
+				"groups": [
+					{
+						"t": 13,
+						"n": 6,
+						"i": 1.7000000476837158,
+						"b": 1
+					},
+					{
+						"t": 14,
+						"n": 6,
+						"i": 1.7000000476837158,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 25,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 65,
+				"queue": "aaaaaaaaaaaaaaaaaaaaaaaaa",
+				"groups": [
+					{
+						"t": 10,
+						"n": 25,
+						"i": 1.0,
+						"b": 3
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 10,
+				"iceShieldGoblin": 10,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 2,
+				"goblinGiant": 0,
+				"interval": 80,
+				"queue": "ccccccccccddddddddddii",
+				"groups": [
+					{
+						"t": 12,
+						"n": 10,
+						"i": 0.800000011920929,
+						"b": 3
+					},
+					{
+						"t": 13,
+						"n": 10,
+						"i": 0.800000011920929,
+						"b": 3
+					},
+					{
+						"t": 18,
+						"n": 2,
+						"i": 0.800000011920929,
+						"b": 2
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 2,
+				"goblinGiant": 3,
+				"interval": 80,
+				"queue": "jjjii",
+				"groups": [
+					{
+						"t": 19,
+						"n": 3,
+						"i": 0.800000011920929,
+						"b": 3
+					},
+					{
+						"t": 18,
+						"n": 2,
+						"i": 0.800000011920929,
+						"b": 2
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 2,
+				"goblinGiant": 3,
+				"interval": 65,
+				"queue": "jjjii",
+				"groups": [
+					{
+						"t": 19,
+						"n": 3,
+						"i": 2.5,
+						"b": 3
+					},
+					{
+						"t": 18,
+						"n": 2,
+						"i": 1.899999976158142,
+						"b": 1
+					}
+				]
+			}
+		]
+	},
+	{
+		"x": 0,
+		"y": 7,
+		"side": "left",
+		"target": -1,
+		"model": "portal",
+		"waves": [
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 40,
+				"queue": "",
+				"groups": []
+			},
+			{
+				"normal": 26,
+				"fast": 10,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 45,
+				"queue": "000000000000011111000000000000011111",
+				"groups": [
+					{
+						"t": 0,
+						"n": 13,
+						"i": 0.800000011920929,
+						"b": 1
+					},
+					{
+						"t": 1,
+						"n": 5,
+						"i": 0.800000011920929,
+						"b": 1
+					},
+					{
+						"t": 0,
+						"n": 13,
+						"i": 0.800000011920929,
+						"b": 1
+					},
+					{
+						"t": 1,
+						"n": 5,
+						"i": 0.800000011920929,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 30,
+				"fast": 14,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 50,
+				"queue": "00000000000000011111110000000000000001111111",
+				"groups": [
+					{
+						"t": 0,
+						"n": 15,
+						"i": 0.800000011920929,
+						"b": 1
+					},
+					{
+						"t": 1,
+						"n": 7,
+						"i": 0.800000011920929,
+						"b": 1
+					},
+					{
+						"t": 0,
+						"n": 15,
+						"i": 0.800000011920929,
+						"b": 1
+					},
+					{
+						"t": 1,
+						"n": 7,
+						"i": 0.800000011920929,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 24,
+				"fast": 10,
+				"heavy": 10,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 60,
+				"queue": "00000000000011111222220000000000001111122222",
+				"groups": [
+					{
+						"t": 0,
+						"n": 12,
+						"i": 0.800000011920929,
+						"b": 1
+					},
+					{
+						"t": 1,
+						"n": 5,
+						"i": 0.800000011920929,
+						"b": 1
+					},
+					{
+						"t": 2,
+						"n": 5,
+						"i": 0.800000011920929,
+						"b": 1
+					},
+					{
+						"t": 0,
+						"n": 12,
+						"i": 0.800000011920929,
+						"b": 1
+					},
+					{
+						"t": 1,
+						"n": 5,
+						"i": 0.800000011920929,
+						"b": 1
+					},
+					{
+						"t": 2,
+						"n": 5,
+						"i": 0.800000011920929,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 0,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 50,
+				"queue": "",
+				"groups": []
+			},
+			{
+				"normal": 20,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 20,
+				"queue": "00000000000000000000",
+				"groups": [
+					{
+						"t": 0,
+						"n": 10,
+						"i": 0.800000011920929,
+						"b": 1
+					},
+					{
+						"t": 0,
+						"n": 10,
+						"i": 0.800000011920929,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 20,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 20,
+				"queue": "00000000000000000000",
+				"groups": [
+					{
+						"t": 0,
+						"n": 10,
+						"i": 0.800000011920929,
+						"b": 1
+					},
+					{
+						"t": 0,
+						"n": 10,
+						"i": 0.800000011920929,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 20,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 20,
+				"queue": "00000000000000000000",
+				"groups": [
+					{
+						"t": 0,
+						"n": 10,
+						"i": 0.800000011920929,
+						"b": 1
+					},
+					{
+						"t": 0,
+						"n": 10,
+						"i": 0.800000011920929,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 20,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 20,
+				"queue": "00000000000000000000",
+				"groups": [
+					{
+						"t": 0,
+						"n": 10,
+						"i": 0.800000011920929,
+						"b": 1
+					},
+					{
+						"t": 0,
+						"n": 10,
+						"i": 0.800000011920929,
+						"b": 1
+					}
+				]
+			},
+			{
+				"normal": 20,
+				"fast": 0,
+				"heavy": 0,
+				"crab": 0,
+				"guard": 0,
+				"elite": 0,
+				"slime": 0,
+				"giantSlime": 0,
+				"royalGuard": 0,
+				"snake": 0,
+				"iceSlime": 0,
+				"frostSlime": 0,
+				"iceGoblin": 0,
+				"iceShieldGoblin": 0,
+				"iceSpearGoblin": 0,
+				"snowBat": 0,
+				"crystalCrab": 0,
+				"albinoRat": 0,
+				"goblinMage": 0,
+				"goblinGiant": 0,
+				"interval": 20,
+				"queue": "00000000000000000000",
+				"groups": [
+					{
+						"t": 0,
+						"n": 10,
+						"i": 0.800000011920929,
+						"b": 1
+					},
+					{
+						"t": 0,
+						"n": 10,
+						"i": 0.800000011920929,
+						"b": 1
+					}
+				]
+			}
+		]
+	}
+],
+"entrance": {
+	"x": 0,
+	"y": 2,
+	"side": "left"
+},
+"exits": [
+	{
+		"x": 33,
+		"y": 13
+	},
+	{
+		"x": 33,
+		"y": 2
+	}
+],
+"exit": {
+	"x": 33,
+	"y": 13
+},
+"deco": [
+	{
+		"x": 18,
+		"y": 12,
+		"type": "sled"
+	},
+	{
+		"x": 19,
+		"y": 12,
+		"type": "cabin"
+	},
+	{
+		"x": 17,
+		"y": 6,
+		"type": "lamp"
+	},
+	{
+		"x": 23,
+		"y": 6,
+		"type": "lamp"
+	},
+	{
+		"x": 23,
+		"y": 9,
+		"type": "lamp"
+	},
+	{
+		"x": 17,
+		"y": 9,
+		"type": "lamp"
+	},
+	{
+		"x": 0,
+		"y": 3,
+		"type": "lamp"
+	},
+	{
+		"x": 0,
+		"y": 0,
+		"type": "lamp"
+	},
+	{
+		"x": 0,
+		"y": 6,
+		"type": "lamp"
+	},
+	{
+		"x": 0,
+		"y": 9,
+		"type": "lamp"
+	},
+	{
+		"x": 0,
+		"y": 13,
+		"type": "lamp"
+	},
+	{
+		"x": 0,
+		"y": 16,
+		"type": "lamp"
+	},
+	{
+		"x": 22,
+		"y": 12,
+		"type": "icesculpture"
+	},
+	{
+		"x": 23,
+		"y": 12,
+		"type": "icesculpture"
+	},
+	{
+		"x": 20,
+		"y": 12,
+		"type": "chest"
+	},
+	{
+		"x": 19,
+		"y": 10,
+		"type": "fence",
+		"dir": 0
+	},
+	{
+		"x": 20,
+		"y": 10,
+		"type": "fence",
+		"dir": 0
+	},
+	{
+		"x": 21,
+		"y": 10,
+		"type": "fence",
+		"dir": 0
+	},
+	{
+		"x": 22,
+		"y": 10,
+		"type": "fence",
+		"dir": 0
+	},
+	{
+		"x": 18,
+		"y": 10,
+		"type": "fence",
+		"dir": 1
+	},
+	{
+		"x": 17,
+		"y": 10,
+		"type": "fence",
+		"dir": 1
+	},
+	{
+		"x": 16,
+		"y": 10,
+		"type": "fence",
+		"dir": 0
+	},
+	{
+		"x": 16,
+		"y": 11,
+		"type": "fence",
+		"dir": 0
+	},
+	{
+		"x": 16,
+		"y": 12,
+		"type": "fence",
+		"dir": 1
+	},
+	{
+		"x": 16,
+		"y": 13,
+		"type": "fence",
+		"dir": 0
+	},
+	{
+		"x": 16,
+		"y": 14,
+		"type": "fence",
+		"dir": 1
+	},
+	{
+		"x": 17,
+		"y": 14,
+		"type": "fence",
+		"dir": 0
+	},
+	{
+		"x": 18,
+		"y": 14,
+		"type": "fence",
+		"dir": 0
+	},
+	{
+		"x": 19,
+		"y": 14,
+		"type": "fence",
+		"dir": 0
+	},
+	{
+		"x": 20,
+		"y": 14,
+		"type": "fence",
+		"dir": 0
+	},
+	{
+		"x": 21,
+		"y": 14,
+		"type": "fence",
+		"dir": 1
+	},
+	{
+		"x": 22,
+		"y": 14,
+		"type": "fence",
+		"dir": 0
+	},
+	{
+		"x": 23,
+		"y": 10,
+		"type": "fence",
+		"dir": 1
+	},
+	{
+		"x": 24,
+		"y": 10,
+		"type": "fence",
+		"dir": 0
+	},
+	{
+		"x": 24,
+		"y": 11,
+		"type": "fence",
+		"dir": 0
+	},
+	{
+		"x": 24,
+		"y": 12,
+		"type": "fence",
+		"dir": 1
+	},
+	{
+		"x": 24,
+		"y": 13,
+		"type": "fence",
+		"dir": 0
+	},
+	{
+		"x": 24,
+		"y": 14,
+		"type": "fence",
+		"dir": 0
+	},
+	{
+		"x": 19,
+		"y": 13,
+		"type": "campfire"
+	},
+	{
+		"x": 17,
+		"y": 11,
+		"type": "snowman"
+	},
+	{
+		"x": 22,
+		"y": 11,
+		"type": "snowpile"
+	},
+	{
+		"x": 23,
+		"y": 11,
+		"type": "icecrystal"
+	},
+	{
+		"x": 23,
+		"y": 14,
+		"type": "frozenstump"
+	},
+	{
+		"x": 15,
+		"y": 16,
+		"type": "frozenstump"
+	},
+	{
+		"x": 28,
+		"y": 16,
+		"type": "frozenstump"
+	},
+	{
+		"x": 31,
+		"y": 8,
+		"type": "frozenstump"
+	},
+	{
+		"x": 20,
+		"y": 3,
+		"type": "frozenstump"
+	},
+	{
+		"x": 14,
+		"y": 1,
+		"type": "frozenstump"
+	},
+	{
+		"x": 26,
+		"y": 1,
+		"type": "frozenstump"
+	},
+	{
+		"x": 23,
+		"y": 13,
+		"type": "mushroom"
+	},
+	{
+		"x": 22,
+		"y": 13,
+		"type": "mushroom"
+	},
+	{
+		"x": 24,
+		"y": 2,
+		"type": "snowman"
+	},
+	{
+		"x": 22,
+		"y": 3,
+		"type": "deadtree"
+	},
+	{
+		"x": 25,
+		"y": 4,
+		"type": "deadtree"
+	},
+	{
+		"x": 18,
+		"y": 2,
+		"type": "deadtree"
+	},
+	{
+		"x": 17,
+		"y": 4,
+		"type": "deadtree"
+	},
+	{
+		"x": 22,
+		"y": 1,
+		"type": "deadtree"
+	},
+	{
+		"x": 25,
+		"y": 1,
+		"type": "deadtree"
+	},
+	{
+		"x": 16,
+		"y": 0,
+		"type": "deadtree"
+	},
+	{
+		"x": 7,
+		"y": 4,
+		"type": "deadtree"
+	},
+	{
+		"x": 5,
+		"y": 5,
+		"type": "deadtree"
+	},
+	{
+		"x": 3,
+		"y": 4,
+		"type": "deadtree"
+	},
+	{
+		"x": 9,
+		"y": 6,
+		"type": "deadtree"
+	},
+	{
+		"x": 6,
+		"y": 11,
+		"type": "deadtree"
+	},
+	{
+		"x": 3,
+		"y": 10,
+		"type": "deadtree"
+	},
+	{
+		"x": 8,
+		"y": 10,
+		"type": "deadtree"
+	},
+	{
+		"x": 7,
+		"y": 12,
+		"type": "deadtree"
+	},
+	{
+		"x": 10,
+		"y": 16,
+		"type": "deadtree"
+	},
+	{
+		"x": 12,
+		"y": 16,
+		"type": "deadtree"
+	},
+	{
+		"x": 14,
+		"y": 15,
+		"type": "deadtree"
+	},
+	{
+		"x": 15,
+		"y": 15,
+		"type": "deadtree"
+	},
+	{
+		"x": 20,
+		"y": 16,
+		"type": "deadtree"
+	},
+	{
+		"x": 22,
+		"y": 17,
+		"type": "deadtree"
+	},
+	{
+		"x": 23,
+		"y": 17,
+		"type": "deadtree"
+	},
+	{
+		"x": 31,
+		"y": 6,
+		"type": "deadtree"
+	},
+	{
+		"x": 32,
+		"y": 8,
+		"type": "deadtree"
+	},
+	{
+		"x": 32,
+		"y": 9,
+		"type": "deadtree"
+	},
+	{
+		"x": 29,
+		"y": 7,
+		"type": "deadtree"
+	},
+	{
+		"x": 13,
+		"y": 15,
+		"type": "frozenstump"
+	},
+	{
+		"x": 4,
+		"y": 16,
+		"type": "mushroom"
+	},
+	{
+		"x": 5,
+		"y": 16,
+		"type": "mushroom"
+	},
+	{
+		"x": 6,
+		"y": 16,
+		"type": "mushroom"
+	},
+	{
+		"x": 15,
+		"y": 17,
+		"type": "mushroom"
+	},
+	{
+		"x": 16,
+		"y": 17,
+		"type": "mushroom"
+	},
+	{
+		"x": 17,
+		"y": 17,
+		"type": "mushroom"
+	},
+	{
+		"x": 18,
+		"y": 17,
+		"type": "mushroom"
+	},
+	{
+		"x": 19,
+		"y": 17,
+		"type": "mushroom"
+	},
+	{
+		"x": 20,
+		"y": 17,
+		"type": "mushroom"
+	},
+	{
+		"x": 25,
+		"y": 16,
+		"type": "mushroom"
+	},
+	{
+		"x": 25,
+		"y": 15,
+		"type": "mushroom"
+	},
+	{
+		"x": 25,
+		"y": 14,
+		"type": "mushroom"
+	},
+	{
+		"x": 27,
+		"y": 15,
+		"type": "mushroom"
+	},
+	{
+		"x": 20,
+		"y": 1,
+		"type": "mushroom"
+	},
+	{
+		"x": 17,
+		"y": 1,
+		"type": "mushroom"
+	},
+	{
+		"x": 16,
+		"y": 2,
+		"type": "mushroom"
+	},
+	{
+		"x": 4,
+		"y": 12,
+		"type": "bush"
+	},
+	{
+		"x": 9,
+		"y": 11,
+		"type": "bush"
+	},
+	{
+		"x": 3,
+		"y": 11,
+		"type": "rock"
+	},
+	{
+		"x": 4,
+		"y": 11,
+		"type": "rock"
+	},
+	{
+		"x": 5,
+		"y": 9,
+		"type": "rock"
+	},
+	{
+		"x": 10,
+		"y": 10,
+		"type": "rock"
+	},
+	{
+		"x": 6,
+		"y": 5,
+		"type": "rock"
+	},
+	{
+		"x": 1,
+		"y": 5,
+		"type": "rock"
+	},
+	{
+		"x": 3,
+		"y": 0,
+		"type": "rock"
+	},
+	{
+		"x": 18,
+		"y": 4,
+		"type": "rock"
+	},
+	{
+		"x": 20,
+		"y": 5,
+		"type": "rock"
+	},
+	{
+		"x": 26,
+		"y": 13,
+		"type": "rock"
+	},
+	{
+		"x": 27,
+		"y": 13,
+		"type": "rock"
+	},
+	{
+		"x": 31,
+		"y": 16,
+		"type": "rock"
+	},
+	{
+		"x": 32,
+		"y": 16,
+		"type": "rock"
+	},
+	{
+		"x": 29,
+		"y": 15,
+		"type": "tree"
+	},
+	{
+		"x": 32,
+		"y": 10,
+		"type": "tree"
+	},
+	{
+		"x": 32,
+		"y": 5,
+		"type": "tree"
+	},
+	{
+		"x": 21,
+		"y": 4,
+		"type": "tree"
+	},
+	{
+		"x": 13,
+		"y": 0,
+		"type": "tree"
+	},
+	{
+		"x": 9,
+		"y": 5,
+		"type": "tree"
+	},
+	{
+		"x": 9,
+		"y": 10,
+		"type": "tree"
+	},
+	{
+		"x": 2,
+		"y": 9,
+		"type": "tree"
+	},
+	{
+		"x": 1,
+		"y": 11,
+		"type": "tree"
+	},
+	{
+		"x": 3,
+		"y": 13,
+		"type": "tree"
+	},
+	{
+		"x": 2,
+		"y": 16,
+		"type": "tree"
+	},
+	{
+		"x": 23,
+		"y": 1,
+		"type": "tree"
+	},
+	{
+		"x": 28,
+		"y": 1,
+		"type": "tree"
+	},
+	{
+		"x": 3,
+		"y": 3,
+		"type": "tree"
+	},
+	{
+		"x": 33,
+		"y": 12,
+		"type": "tree"
+	},
+	{
+		"x": 33,
+		"y": 15,
+		"type": "tree"
+	},
+	{
+		"x": 33,
+		"y": 3,
+		"type": "tree"
+	},
+	{
+		"x": 33,
+		"y": 0,
+		"type": "tree"
+	}
+],
+"hiddenRoads": [],
+"hiddenSpawns": [],
+"waves": [
+	{
+		"normal": 0,
+		"fast": 0,
+		"heavy": 0,
+		"crab": 0,
+		"guard": 0,
+		"elite": 0,
+		"slime": 0,
+		"giantSlime": 0,
+		"royalGuard": 0,
+		"snake": 0,
+		"iceSlime": 0,
+		"frostSlime": 0,
+		"iceGoblin": 0,
+		"iceShieldGoblin": 0,
+		"iceSpearGoblin": 0,
+		"snowBat": 0,
+		"crystalCrab": 0,
+		"albinoRat": 0,
+		"goblinMage": 0,
+		"goblinGiant": 0,
+		"interval": 40,
+		"queue": "",
+		"groups": []
+	},
+	{
+		"normal": 13,
+		"fast": 5,
+		"heavy": 0,
+		"crab": 0,
+		"guard": 0,
+		"elite": 0,
+		"slime": 0,
+		"giantSlime": 0,
+		"royalGuard": 0,
+		"snake": 0,
+		"iceSlime": 0,
+		"frostSlime": 0,
+		"iceGoblin": 0,
+		"iceShieldGoblin": 0,
+		"iceSpearGoblin": 0,
+		"snowBat": 0,
+		"crystalCrab": 0,
+		"albinoRat": 0,
+		"goblinMage": 0,
+		"goblinGiant": 0,
+		"interval": 45,
+		"queue": "000000000000011111",
+		"groups": [
+			{
+				"t": 0,
+				"n": 13,
+				"i": 0.800000011920929,
+				"b": 1
+			},
+			{
+				"t": 1,
+				"n": 5,
+				"i": 0.800000011920929,
+				"b": 1
+			}
+		]
+	},
+	{
+		"normal": 15,
+		"fast": 7,
+		"heavy": 0,
+		"crab": 0,
+		"guard": 0,
+		"elite": 0,
+		"slime": 0,
+		"giantSlime": 0,
+		"royalGuard": 0,
+		"snake": 0,
+		"iceSlime": 0,
+		"frostSlime": 0,
+		"iceGoblin": 0,
+		"iceShieldGoblin": 0,
+		"iceSpearGoblin": 0,
+		"snowBat": 0,
+		"crystalCrab": 0,
+		"albinoRat": 0,
+		"goblinMage": 0,
+		"goblinGiant": 0,
+		"interval": 50,
+		"queue": "0000000000000001111111",
+		"groups": [
+			{
+				"t": 0,
+				"n": 15,
+				"i": 0.800000011920929,
+				"b": 1
+			},
+			{
+				"t": 1,
+				"n": 7,
+				"i": 0.800000011920929,
+				"b": 1
+			}
+		]
+	},
+	{
+		"normal": 12,
+		"fast": 5,
+		"heavy": 5,
+		"crab": 0,
+		"guard": 0,
+		"elite": 0,
+		"slime": 0,
+		"giantSlime": 0,
+		"royalGuard": 0,
+		"snake": 0,
+		"iceSlime": 0,
+		"frostSlime": 0,
+		"iceGoblin": 0,
+		"iceShieldGoblin": 0,
+		"iceSpearGoblin": 0,
+		"snowBat": 0,
+		"crystalCrab": 0,
+		"albinoRat": 0,
+		"goblinMage": 0,
+		"goblinGiant": 0,
+		"interval": 60,
+		"queue": "0000000000001111122222",
+		"groups": [
+			{
+				"t": 0,
+				"n": 12,
+				"i": 0.800000011920929,
+				"b": 1
+			},
+			{
+				"t": 1,
+				"n": 5,
+				"i": 0.800000011920929,
+				"b": 1
+			},
+			{
+				"t": 2,
+				"n": 5,
+				"i": 0.800000011920929,
+				"b": 1
+			}
+		]
+	},
+	{
+		"normal": 0,
+		"fast": 0,
+		"heavy": 0,
+		"crab": 0,
+		"guard": 0,
+		"elite": 0,
+		"slime": 0,
+		"giantSlime": 0,
+		"royalGuard": 0,
+		"snake": 0,
+		"iceSlime": 0,
+		"frostSlime": 0,
+		"iceGoblin": 0,
+		"iceShieldGoblin": 0,
+		"iceSpearGoblin": 0,
+		"snowBat": 0,
+		"crystalCrab": 0,
+		"albinoRat": 0,
+		"goblinMage": 0,
+		"goblinGiant": 0,
+		"interval": 50,
+		"queue": "",
+		"groups": []
+	},
+	{
+		"normal": 10,
+		"fast": 0,
+		"heavy": 0,
+		"crab": 0,
+		"guard": 0,
+		"elite": 0,
+		"slime": 0,
+		"giantSlime": 0,
+		"royalGuard": 0,
+		"snake": 0,
+		"iceSlime": 0,
+		"frostSlime": 0,
+		"iceGoblin": 0,
+		"iceShieldGoblin": 0,
+		"iceSpearGoblin": 0,
+		"snowBat": 0,
+		"crystalCrab": 0,
+		"albinoRat": 0,
+		"goblinMage": 0,
+		"goblinGiant": 0,
+		"interval": 20,
+		"queue": "0000000000",
+		"groups": [
+			{
+				"t": 0,
+				"n": 10,
+				"i": 0.800000011920929,
+				"b": 1
+			}
+		]
+	},
+	{
+		"normal": 10,
+		"fast": 0,
+		"heavy": 0,
+		"crab": 0,
+		"guard": 0,
+		"elite": 0,
+		"slime": 0,
+		"giantSlime": 0,
+		"royalGuard": 0,
+		"snake": 0,
+		"iceSlime": 0,
+		"frostSlime": 0,
+		"iceGoblin": 0,
+		"iceShieldGoblin": 0,
+		"iceSpearGoblin": 0,
+		"snowBat": 0,
+		"crystalCrab": 0,
+		"albinoRat": 0,
+		"goblinMage": 0,
+		"goblinGiant": 0,
+		"interval": 20,
+		"queue": "0000000000",
+		"groups": [
+			{
+				"t": 0,
+				"n": 10,
+				"i": 0.800000011920929,
+				"b": 1
+			}
+		]
+	},
+	{
+		"normal": 10,
+		"fast": 0,
+		"heavy": 0,
+		"crab": 0,
+		"guard": 0,
+		"elite": 0,
+		"slime": 0,
+		"giantSlime": 0,
+		"royalGuard": 0,
+		"snake": 0,
+		"iceSlime": 0,
+		"frostSlime": 0,
+		"iceGoblin": 0,
+		"iceShieldGoblin": 0,
+		"iceSpearGoblin": 0,
+		"snowBat": 0,
+		"crystalCrab": 0,
+		"albinoRat": 0,
+		"goblinMage": 0,
+		"goblinGiant": 0,
+		"interval": 20,
+		"queue": "0000000000",
+		"groups": [
+			{
+				"t": 0,
+				"n": 10,
+				"i": 0.800000011920929,
+				"b": 1
+			}
+		]
+	},
+	{
+		"normal": 10,
+		"fast": 0,
+		"heavy": 0,
+		"crab": 0,
+		"guard": 0,
+		"elite": 0,
+		"slime": 0,
+		"giantSlime": 0,
+		"royalGuard": 0,
+		"snake": 0,
+		"iceSlime": 0,
+		"frostSlime": 0,
+		"iceGoblin": 0,
+		"iceShieldGoblin": 0,
+		"iceSpearGoblin": 0,
+		"snowBat": 0,
+		"crystalCrab": 0,
+		"albinoRat": 0,
+		"goblinMage": 0,
+		"goblinGiant": 0,
+		"interval": 20,
+		"queue": "0000000000",
+		"groups": [
+			{
+				"t": 0,
+				"n": 10,
+				"i": 0.800000011920929,
+				"b": 1
+			}
+		]
+	},
+	{
+		"normal": 10,
+		"fast": 0,
+		"heavy": 0,
+		"crab": 0,
+		"guard": 0,
+		"elite": 0,
+		"slime": 0,
+		"giantSlime": 0,
+		"royalGuard": 0,
+		"snake": 0,
+		"iceSlime": 0,
+		"frostSlime": 0,
+		"iceGoblin": 0,
+		"iceShieldGoblin": 0,
+		"iceSpearGoblin": 0,
+		"snowBat": 0,
+		"crystalCrab": 0,
+		"albinoRat": 0,
+		"goblinMage": 0,
+		"goblinGiant": 0,
+		"interval": 20,
+		"queue": "0000000000",
+		"groups": [
+			{
+				"t": 0,
+				"n": 10,
+				"i": 0.800000011920929,
+				"b": 1
+			}
+		]
+	}
+],
+"startGold": 300,
+"startLives": 20
+}

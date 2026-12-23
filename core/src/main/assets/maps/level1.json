@@ -1,0 +1,399 @@
+{
+"version": 1,
+"width": 32,
+"height": 22,
+"rows": [
+	"gggggggggggggggggggggggggggggggg",
+	"rrrrrrrrrrrrrrrrgggggggggggggggg",
+	"rrrrrrrrrrrrrrrrrggggggggggggggg",
+	"rrrrrrrrrrrrrrrrrrgggggggggggggg",
+	"gggggrrggggggrrrrrrggggggggggggg",
+	"gggggrrgggggggrrrrrggggggggggggg",
+	"gggggrrggggggggrrrrggggggggggggg",
+	"gggggrrggggggggrrrrggggggggggggg",
+	"gggggrrrrrrrrrrrrrrggggggggggggg",
+	"gggggrrrrrrrrrrrrrrggggggggggggg",
+	"ggggggggggggggggrrrggggggggggggg",
+	"ggggggggggggggggrrrggggggggggggg",
+	"ggggggggggggggggrrrggggggggggggg",
+	"ggggggggggggggggrrrrrrrrrrrrrrgg",
+	"ggggggggggggggggrrrrrrrrrrrrrrgg",
+	"gggggggggggggggggrrrrrrrrrrrrrgg",
+	"gggggggggggggggggggggggggggggggg",
+	"gggggggggggggggggggggggggggggggg",
+	"gggggggggggggggggggggggggggggggg",
+	"gggggggggggggggggggggggggggggggg",
+	"gggggggggggggggggggggggggggggggg",
+	"gggggggggggggggggggggggggggggggg"
+],
+"spots": [
+	[ 5, 0 ],
+	[ 15, 12 ],
+	[ 18, 3 ],
+	[ 19, 9 ],
+	[ 12, 4 ],
+	[ 26, 12 ],
+	[ 7, 7 ],
+	[ 14, 7 ]
+],
+"entrance": {
+	"x": 0,
+	"y": 2,
+	"side": "left"
+},
+"exit": {
+	"x": 29,
+	"y": 14
+},
+"deco": [
+	{
+		"x": 0,
+		"y": 0,
+		"type": "tree"
+	},
+	{
+		"x": 6,
+		"y": 0,
+		"type": "flower"
+	},
+	{
+		"x": 8,
+		"y": 0,
+		"type": "flower"
+	},
+	{
+		"x": 9,
+		"y": 0,
+		"type": "flower"
+	},
+	{
+		"x": 13,
+		"y": 0,
+		"type": "tree"
+	},
+	{
+		"x": 14,
+		"y": 0,
+		"type": "tree"
+	},
+	{
+		"x": 21,
+		"y": 0,
+		"type": "flower"
+	},
+	{
+		"x": 23,
+		"y": 0,
+		"type": "flower"
+	},
+	{
+		"x": 24,
+		"y": 0,
+		"type": "rock"
+	},
+	{
+		"x": 25,
+		"y": 0,
+		"type": "bush"
+	},
+	{
+		"x": 26,
+		"y": 0,
+		"type": "bush"
+	},
+	{
+		"x": 27,
+		"y": 0,
+		"type": "tree"
+	},
+	{
+		"x": 28,
+		"y": 0,
+		"type": "tree"
+	},
+	{
+		"x": 0,
+		"y": 4,
+		"type": "flower"
+	},
+	{
+		"x": 20,
+		"y": 4,
+		"type": "tree"
+	},
+	{
+		"x": 21,
+		"y": 4,
+		"type": "flower"
+	},
+	{
+		"x": 0,
+		"y": 5,
+		"type": "bush"
+	},
+	{
+		"x": 3,
+		"y": 5,
+		"type": "rock"
+	},
+	{
+		"x": 4,
+		"y": 5,
+		"type": "rock"
+	},
+	{
+		"x": 19,
+		"y": 5,
+		"type": "bush"
+	},
+	{
+		"x": 20,
+		"y": 5,
+		"type": "flower"
+	},
+	{
+		"x": 1,
+		"y": 6,
+		"type": "tree"
+	},
+	{
+		"x": 11,
+		"y": 6,
+		"type": "tree"
+	},
+	{
+		"x": 14,
+		"y": 6,
+		"type": "bush"
+	},
+	{
+		"x": 19,
+		"y": 6,
+		"type": "bush"
+	},
+	{
+		"x": 20,
+		"y": 6,
+		"type": "tree"
+	},
+	{
+		"x": 24,
+		"y": 6,
+		"type": "flower"
+	},
+	{
+		"x": 0,
+		"y": 7,
+		"type": "flower"
+	},
+	{
+		"x": 0,
+		"y": 8,
+		"type": "tree"
+	},
+	{
+		"x": 1,
+		"y": 8,
+		"type": "bush"
+	},
+	{
+		"x": 6,
+		"y": 10,
+		"type": "flower"
+	},
+	{
+		"x": 7,
+		"y": 10,
+		"type": "rock"
+	},
+	{
+		"x": 8,
+		"y": 10,
+		"type": "flower"
+	},
+	{
+		"x": 14,
+		"y": 10,
+		"type": "flower"
+	},
+	{
+		"x": 21,
+		"y": 10,
+		"type": "flower"
+	},
+	{
+		"x": 9,
+		"y": 11,
+		"type": "rock"
+	},
+	{
+		"x": 23,
+		"y": 11,
+		"type": "tree"
+	},
+	{
+		"x": 24,
+		"y": 11,
+		"type": "bush"
+	},
+	{
+		"x": 0,
+		"y": 12,
+		"type": "flower"
+	},
+	{
+		"x": 12,
+		"y": 12,
+		"type": "flower"
+	},
+	{
+		"x": 14,
+		"y": 12,
+		"type": "flower"
+	},
+	{
+		"x": 15,
+		"y": 12,
+		"type": "bush"
+	},
+	{
+		"x": 20,
+		"y": 12,
+		"type": "bush"
+	},
+	{
+		"x": 21,
+		"y": 12,
+		"type": "bush"
+	},
+	{
+		"x": 22,
+		"y": 12,
+		"type": "tree"
+	},
+	{
+		"x": 24,
+		"y": 12,
+		"type": "flower"
+	},
+	{
+		"x": 25,
+		"y": 12,
+		"type": "flower"
+	},
+	{
+		"x": 27,
+		"y": 12,
+		"type": "flower"
+	},
+	{
+		"x": 0,
+		"y": 13,
+		"type": "bush"
+	},
+	{
+		"x": 1,
+		"y": 13,
+		"type": "flower"
+	},
+	{
+		"x": 1,
+		"y": 14,
+		"type": "bush"
+	},
+	{
+		"x": 0,
+		"y": 15,
+		"type": "flower"
+	},
+	{
+		"x": 19,
+		"y": 12,
+		"type": "bush"
+	},
+	{
+		"x": 21,
+		"y": 11,
+		"type": "bush"
+	},
+	{
+		"x": 22,
+		"y": 11,
+		"type": "bush"
+	},
+	{
+		"x": 20,
+		"y": 11,
+		"type": "bush"
+	},
+	{
+		"x": 19,
+		"y": 11,
+		"type": "bush"
+	},
+	{
+		"x": 8,
+		"y": 12,
+		"type": "rock"
+	},
+	{
+		"x": 12,
+		"y": 10,
+		"type": "flower"
+	},
+	{
+		"x": 13,
+		"y": 10,
+		"type": "flower"
+	},
+	{
+		"x": 13,
+		"y": 11,
+		"type": "flower"
+	},
+	{
+		"x": 14,
+		"y": 11,
+		"type": "flower"
+	},
+	{
+		"x": 15,
+		"y": 11,
+		"type": "flower"
+	}
+],
+"waves": [
+	{
+		"normal": 13,
+		"fast": 0,
+		"heavy": 0,
+		"interval": 20
+	},
+	{
+		"normal": 15,
+		"fast": 5,
+		"heavy": 0,
+		"interval": 95
+	},
+	{
+		"normal": 20,
+		"fast": 7,
+		"heavy": 1,
+		"interval": 85
+	},
+	{
+		"normal": 15,
+		"fast": 8,
+		"heavy": 1,
+		"interval": 20
+	},
+	{
+		"normal": 15,
+		"fast": 9,
+		"heavy": 1,
+		"interval": 105
+	}
+],
+"startGold": 450,
+"startLives": 20
+}
