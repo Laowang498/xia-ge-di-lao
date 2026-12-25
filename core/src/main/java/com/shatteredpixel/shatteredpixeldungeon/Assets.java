@@ -56,6 +56,10 @@ public class Assets {
 		public static final String SPECKS       = "effects/specks.png";
 		public static final String SPELL_ICONS  = "effects/spell_icons.png";
 		public static final String TEXT_ICONS   = "effects/text_icons.png";
+		/** 回收台被诅咒持续特效（24×24 × 8 帧无缝循环，192×24 RGBA） */
+		public static final String RECYCLING_CURSED  = "effects/recycling_station_cursed_fx.png";
+		/** 回收台被驱邪一次性特效（32×32 × 10 帧，320×32 RGBA） */
+		public static final String RECYCLING_CLEANSE = "effects/recycling_station_cleanse_fx.png";
 	}
 
 	public static class Environment {
@@ -651,6 +655,8 @@ public class Assets {
 		 *     5 行走12 / 6 闪避5 / 7 忍耐3 / 8 跃击11 / 9 千拳万语9 / 10 死亡4（程序化生成）
 		 */
 		public static final String STRONGMAN_SKIN_DEEPSEEK = "sprites/skins/strongman_deepseek.png";
+		/** 大力士皮肤「深海女仆（鲸鱼娘）」地表胜利动画：64x64 帧、8 列 × 6 行（512x384，48 帧 12fps） */
+		public static final String STRONGMAN_DEEPSEEK_VICTORY = "sprites/skins/strongman_deepseek_victory.png";
 		/** 大力士皮肤「深海女仆」信息栏头像：独立 24x24（16x16 时脸部看不清，用户 2026-11-01 反馈后加大） */
 		public static final String STRONGMAN_SKIN_AVATAR = "sprites/skins/strongman_deepseek_avatar24.png";
 		/**
@@ -658,6 +664,8 @@ public class Assets {
 		 * 行：0 待机10 / 1 攻击10 / 2 互动6 / 3 胜利2 / 4 进食7 / 5 行走24 / 6 死亡4
 		 */
 		public static final String CLERIC_SKIN_PHOEBE = "sprites/skins/cleric_phoebe.png";
+		/** 牧师皮肤「菲比丘比」地表胜利动画：64x64 帧、9 列 × 8 行（576x512，72 帧 10fps） */
+		public static final String CLERIC_PHOEBE_VICTORY = "sprites/skins/cleric_phoebe_victory.png";
 		/** 牧师皮肤「菲比丘比」信息栏头像：独立 24x24 */
 		public static final String CLERIC_SKIN_AVATAR = "sprites/skins/cleric_phoebe_avatar24.png";
 		/** 女猎手传说皮肤：80x80 帧、30 列 × 10 行（2400x800）。 */
@@ -968,6 +976,10 @@ public class Assets {
 		//第五阶段 BOSS「普奇 / 天堂制造」（2026-12-18）：一阶段 72×72（4×5帧）/ 二阶段 84×84（4×4帧）
 		public static final String PUCCI            = "sprites/pucci.png";
 		public static final String MADE_IN_HEAVEN   = "sprites/made_in_heaven.png";
+		//第五阶段 BOSS「龙泉驿巨龙」（2026-12-24）：90×90（6×7=42帧）；龙蛋 32×32（4×2）；小龙 36×36（4×4）
+		public static final String LONGQUANYI_DRAGON     = "sprites/longquanyi_dragon.png";
+		public static final String LONGQUANYI_DRAGON_EGG = "sprites/longquanyi_dragon_egg.png";
+		public static final String LONGQUANYI_DRAGONLING = "sprites/longquanyi_dragonling.png";
 
 		/** 皮肤 D（克苏鲁王座）：各职业「坐姿」图 90×90（王座已烘焙进图，职业仅换人物） */
 		public static class TitleThrone {

@@ -67,22 +67,13 @@ public class LaboratoryRoom extends SpecialRoom {
 		int chapter = 1 + Dungeon.depth/5;
 		Blob.seed( pot.x + level.width() * pot.y, 1, Alchemy.class, level );
 
-		int pos;
-		do {
-			pos = level.pointToCell(random());
-		} while (
-				level.map[pos] != Terrain.EMPTY_SP ||
-						level.heaps.get( pos ) != null);
-		level.drop( new EnergyCrystal().quantity(5), pos );
+		int pos = randomEmptyDropPos( level );
+		if (pos != -1) level.drop( new EnergyCrystal().quantity(5), pos );
 
 		int n = Random.NormalIntRange( 1, 2 );
 		for (int i=0; i < n; i++) {
-			do {
-				pos = level.pointToCell(random());
-			} while (
-				level.map[pos] != Terrain.EMPTY_SP ||
-				level.heaps.get( pos ) != null);
-			level.drop( prize( level ), pos );
+			pos = randomEmptyDropPos( level );
+			if (pos != -1) level.drop( prize( level ), pos );
 		}
 		
 		//guide pages
@@ -110,12 +101,8 @@ public class LaboratoryRoom extends SpecialRoom {
 			for (int i = 0; i < pagesToDrop; i++) {
 				AlchemyPage p = new AlchemyPage();
 				p.page(missingPages.remove(0));
-				do {
-					pos = level.pointToCell(random());
-				} while (
-						level.map[pos] != Terrain.EMPTY_SP ||
-								level.heaps.get(pos) != null);
-				level.drop(p, pos);
+				pos = randomEmptyDropPos( level );
+				if (pos != -1) level.drop(p, pos);
 			}
 		}
 
@@ -145,6 +132,30 @@ public class LaboratoryRoom extends SpecialRoom {
 		entrance.set( Door.Type.LOCKED );
 		level.addItemToSpawn( new IronKey( Dungeon.depth ) );
 		
+	}
+
+	/**
+	 * 在炼金房内挑一个空置的 EMPTY_SP 格落物；若所有 EMPTY_SP 格均已有物品堆
+	 * （例如 27~29 层 chapter=6 时 5×5 炼金房仅有 8 个空地却需投放 9~10 件物品+指南页），
+	 * 安全回退为叠放在任意 EMPTY_SP 格，彻底杜绝无限循环卡死。
+	 */
+	private int randomEmptyDropPos( Level level ) {
+		ArrayList<Integer> free = new ArrayList<>();
+		ArrayList<Integer> allSp = new ArrayList<>();
+		for (int y = top + 1; y < bottom; y++) {
+			for (int x = left + 1; x < right; x++) {
+				int cell = x + y * level.width();
+				if (level.map[cell] == Terrain.EMPTY_SP) {
+					allSp.add(cell);
+					if (level.heaps.get(cell) == null) {
+						free.add(cell);
+					}
+				}
+			}
+		}
+		if (!free.isEmpty()) return Random.element(free);
+		if (!allSp.isEmpty()) return Random.element(allSp);
+		return -1;
 	}
 	
 	private static Item prize( Level level ) {

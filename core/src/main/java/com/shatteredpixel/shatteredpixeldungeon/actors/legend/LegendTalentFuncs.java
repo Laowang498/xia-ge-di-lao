@@ -2963,7 +2963,7 @@ public final class LegendTalentFuncs {
 		public void restoreFromBundle( com.watabou.utils.Bundle bundle ) {
 			super.restoreFromBundle( bundle );
 			charges = bundle.getInt( CHARGES );
-			if (charges <= 0) detach();
+			if (charges <= 0 && target != null) detach();
 		}
 	}
 

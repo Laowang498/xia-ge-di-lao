@@ -129,6 +129,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.PetSlime;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.PhantomPiranha;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Piranha;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Pucci;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LongquanyiDragon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LongquanyiDragonEgg;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LongquanyiDragonling;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.GreatWhiteShark;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Pylon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat;
@@ -374,7 +377,7 @@ public enum Bestiary {
 				DwarfKing.class,
 				TimeLord.class,
 				UndeadQueen.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DoorWeaver.class, QueenZombie.class,
-				YogDzewa.Larva.class, YogFist.BurningFist.class, YogFist.SoiledFist.class, YogFist.RottingFist.class, YogFist.RustedFist.class,YogFist.BrightFist.class, YogFist.DarkFist.class, YogDzewa.class, HuYin.class, Pucci.class,
+				YogDzewa.Larva.class, YogFist.BurningFist.class, YogFist.SoiledFist.class, YogFist.RottingFist.class, YogFist.RustedFist.class,YogFist.BrightFist.class, YogFist.DarkFist.class, YogDzewa.class, HuYin.class, Pucci.class, LongquanyiDragon.class, LongquanyiDragonEgg.class, LongquanyiDragonling.class,
 				//第 30 层最终BOSS
 				Cthulhu.class);
 

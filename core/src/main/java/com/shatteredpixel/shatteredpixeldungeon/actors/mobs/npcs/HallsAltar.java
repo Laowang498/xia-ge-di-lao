@@ -101,6 +101,7 @@ public class HallsAltar extends NPC {
 		switch (Dungeon.hallsBossType()) {
 			case Dungeon.HALLS_BOSS_HUYIN: return Messages.get(HallsAltar.class, "huyin");
 			case Dungeon.HALLS_BOSS_PUCCI: return Messages.get(HallsAltar.class, "pucci");
+			case Dungeon.HALLS_BOSS_DRAGON: return Messages.get(HallsAltar.class, "dragon");
 			default: return Messages.get(HallsAltar.class, "yog");
 		}
 	}

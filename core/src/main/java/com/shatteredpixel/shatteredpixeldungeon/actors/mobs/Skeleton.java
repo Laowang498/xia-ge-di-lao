@@ -75,6 +75,11 @@ public class Skeleton extends Mob {
 		// 装备在 super.die 内会被卸下，涉及自爆盔甲或死亡笔记时先结算原生骨爆。
 		// 原版地牢、召唤物及没有相关装备的单位仍走原死亡顺序。
 		if (chessBonesResolved) return;
+		// 棋局召唤物不继承骷髅棋子的亡语，避免亡灵法师召唤物被识别为自爆单位。
+		if (chessSummon) {
+			super.die( cause );
+			return;
+		}
 		if (!chessSummon && ChessAcidBlast.nativeBlast(chessUnit)
 				&& (ChessAcidBlast.safeBlast(chessUnit) || chessSkillsSealed())
 				&& ChessAcidBlast.combatant(this)) {

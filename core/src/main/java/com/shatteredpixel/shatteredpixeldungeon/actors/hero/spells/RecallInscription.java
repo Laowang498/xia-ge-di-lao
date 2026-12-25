@@ -155,7 +155,9 @@ public class RecallInscription extends ClericSpell {
 
 		@Override
 		public String desc() {
-			return Messages.get(this, "desc", Messages.titleCase(Reflection.newInstance(item).name()), dispTurns());
+			Item inst = item != null ? Reflection.newInstance(item) : null;
+			String itemName = inst != null ? Messages.titleCase(inst.name()) : "";
+			return Messages.get(this, "desc", itemName, dispTurns());
 		}
 
 		private static String ITEM = "item";

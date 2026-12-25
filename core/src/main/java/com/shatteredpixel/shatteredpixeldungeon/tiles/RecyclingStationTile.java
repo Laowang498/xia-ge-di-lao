@@ -1,14 +1,21 @@
 package com.shatteredpixel.shatteredpixeldungeon.tiles;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.effects.RecyclingStationFx;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Room;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.watabou.noosa.Tilemap;
+import com.watabou.utils.Bundle;
 import com.watabou.utils.Point;
 
 public class RecyclingStationTile extends CustomTilemap {
+
+	private static final String CURSED = "cursed";
+
+	private boolean cursed = false;
+	private transient RecyclingStationFx.CursedAura aura;
 
 	public RecyclingStationTile() {
 		texture = Assets.Environment.RECYCLING_STATION;
@@ -32,18 +39,83 @@ public class RecyclingStationTile extends CustomTilemap {
 		}
 	}
 
-	public static boolean at(Level level, int cell) {
-		if (cell < 0 || cell >= level.length() || level.map[cell] != Terrain.CUSTOM_DECO) return false;
+	public static RecyclingStationTile find(Level level, int cell) {
+		if (level == null || cell < 0 || cell >= level.length() || level.map[cell] != Terrain.CUSTOM_DECO) return null;
 		for (CustomTilemap tile : level.customTiles) {
-			if (tile instanceof RecyclingStationTile && tile.tileX + tile.tileY * level.width() == cell) return true;
+			if (tile instanceof RecyclingStationTile && tile.tileX + tile.tileY * level.width() == cell) {
+				return (RecyclingStationTile) tile;
+			}
 		}
-		return false;
+		return null;
+	}
+
+	public static boolean at(Level level, int cell) {
+		return find(level, cell) != null;
+	}
+
+	public static boolean isCursed(Level level, int cell) {
+		RecyclingStationTile station = find(level, cell);
+		return station != null && station.cursed;
+	}
+
+	public static boolean curse(Level level, int cell) {
+		RecyclingStationTile station = find(level, cell);
+		if (station == null) return false;
+		station.cursed = true;
+		RecyclingStationFx.onCurse(level, station);
+		return true;
+	}
+
+	public static boolean cleanse(Level level, int cell) {
+		RecyclingStationTile station = find(level, cell);
+		if (station == null || !station.cursed) return false;
+		station.cursed = false;
+		RecyclingStationFx.onCleanse(level, station);
+		return true;
+	}
+
+	public boolean isCursed() {
+		return cursed;
+	}
+
+	public int cell(Level level) {
+		return tileX + tileY * level.width();
+	}
+
+	public void applyTint() {
+		if (vis == null) return;
+		if (cursed) {
+			vis.tint(0x4A1270, 0.34f);
+		} else {
+			vis.resetColor();
+		}
+	}
+
+	public RecyclingStationFx.CursedAura ensureAura(Level level) {
+		if (!cursed) {
+			clearAura();
+			return null;
+		}
+		if (aura == null || !aura.alive) {
+			aura = RecyclingStationFx.createCursedAura(level, this);
+		}
+		return aura;
+	}
+
+	public void clearAura() {
+		if (aura != null) {
+			if (aura.parent != null) {
+				aura.killAndErase();
+			}
+			aura = null;
+		}
 	}
 
 	@Override
 	public Tilemap create() {
 		Tilemap tile = super.create();
 		tile.map(new int[]{0}, 1);
+		applyTint();
 		return tile;
 	}
 
@@ -54,6 +126,20 @@ public class RecyclingStationTile extends CustomTilemap {
 
 	@Override
 	public String desc(int tileX, int tileY) {
-		return Messages.get(this, "desc");
+		return Messages.get(this, cursed ? "desc_cursed" : "desc");
+	}
+
+	@Override
+	public void storeInBundle(Bundle bundle) {
+		super.storeInBundle(bundle);
+		if (cursed) {
+			bundle.put(CURSED, true);
+		}
+	}
+
+	@Override
+	public void restoreFromBundle(Bundle bundle) {
+		super.restoreFromBundle(bundle);
+		cursed = bundle.getBoolean(CURSED);
 	}
 }

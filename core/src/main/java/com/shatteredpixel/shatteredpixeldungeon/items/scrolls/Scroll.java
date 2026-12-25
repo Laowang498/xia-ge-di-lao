@@ -25,11 +25,14 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Blindness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicImmune;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
+import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
+import com.shatteredpixel.shatteredpixeldungeon.tiles.RecyclingStationTile;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.HomeItemIdentity;
@@ -221,6 +224,59 @@ public abstract class Scroll extends Item {
 	}
 	
 	public abstract void doRead();
+
+	/** 是否可朝被诅咒的回收台投掷以解除诅咒（祛邪卷轴恒为真；全能卷轴天赋下鉴定/升级卷轴亦为真）。 */
+	protected boolean canCleanseRecyclingStation() {
+		return false;
+	}
+
+	@Override
+	public int throwPos( Hero user, int dst ) {
+		if (canCleanseRecyclingStation() && Dungeon.level != null
+				&& RecyclingStationTile.isCursed(Dungeon.level, dst)) {
+			Ballistica b = new Ballistica( user.pos, dst, Ballistica.PROJECTILE,
+					com.shatteredpixel.shatteredpixeldungeon.actors.engineer.Sandbag.ignoredByPlayer() );
+			if (b.collisionPos != null && b.collisionPos == dst) {
+				return dst;
+			}
+			// 回收台占 Terrain.CUSTOM_DECO（SOLID），正常弹道会在其前一格停下。
+			// 仅当前驱格为起点或无阻挡角色、非实体墙/闭门，且紧邻下一格就是目标回收台时允许直接命中并消耗驱邪。
+			if (b.collisionPos != null
+					&& (b.collisionPos == user.pos || Actor.findChar(b.collisionPos) == null)
+					&& !Dungeon.level.solid[b.collisionPos]
+					&& b.dist != null && b.dist + 1 < b.path.size()
+					&& b.path.get(b.dist + 1) == dst) {
+				return dst;
+			}
+			return b.collisionPos;
+		}
+		return super.throwPos( user, dst );
+	}
+
+	protected boolean tryCleanseRecyclingStation( int cell ) {
+		if (canCleanseRecyclingStation()
+				&& Dungeon.level != null
+				&& RecyclingStationTile.cleanse(Dungeon.level, cell)) {
+			if (!isKnown()) {
+				identify();
+			}
+			Catalog.countUse(getClass());
+			GLog.p(Messages.get(RecyclingStationTile.class, "cleansed"));
+			try {
+				Dungeon.saveRecyclingAttempt();
+			} catch (java.io.IOException ignored) {}
+			return true;
+		}
+		return false;
+	}
+
+	@Override
+	protected void onThrow( int cell ) {
+		if (tryCleanseRecyclingStation(cell)) {
+			return;
+		}
+		super.onThrow( cell );
+	}
 
 	//破损的宗门秘典：复制卷轴效果时抑制耗时/动画/计数（复制效果不重复计数）
 	public static boolean suppressReadAnimation = false;

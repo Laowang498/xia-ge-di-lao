@@ -29,6 +29,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Dread;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Flare;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.ChargrilledMeat;
@@ -138,6 +139,17 @@ public class Bear extends Mob {
 		chessRoarCd = com.shatteredpixel.shatteredpixeldungeon.ChessActiveSkills.cast(this, CHESS_ROAR_CD);
 		if (sprite != null && sprite.visible) {
 			sprite.showStatus(CharSprite.POSITIVE, "咆哮!");
+			new Flare(8, 24).color(0xFFD36B, false).show(sprite, 0.75f);
+		}
+		// 波纹式金色声浪扩散：使用现有 Flare 绘制层，不新增贴图或存档状态。
+		if (Dungeon.level != null) {
+			for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])) {
+				if (m != null && m.isAlive() && m != this && m.chessUnit != null && m.dueling
+						&& m.duelTeam == duelTeam && Dungeon.level.distance(pos, m.pos) <= CHESS_ROAR_RANGE
+						&& m.sprite != null && m.sprite.visible) {
+					new Flare(6, 14).color(0xFFE8A0, false).show(m.sprite, 0.45f);
+				}
+			}
 		}
 		spend(TICK);
 	}

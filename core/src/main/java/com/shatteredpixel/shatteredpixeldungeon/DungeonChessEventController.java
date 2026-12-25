@@ -2553,10 +2553,7 @@ public class DungeonChessEventController {
             ChessRankings.submit(true, finalWave, finalLv, Dungeon.hero != null ? Dungeon.hero.heroClass : null,
                     finalHp, finalHt, finalGold, runSeconds(), "守住五十波", lineup);
             final DungeonChessDailyRewards.Summary daily = DungeonChessDailyRewards.grantIfEligible();
-            try {
-                Dungeon.deleteGame(GamesInProgress.curSlot, true);
-            } catch (Exception ignored) {
-            }
+            persistFinishedRunForRecovery();
             GLog.p("五十波全部守住了！你赢下了这场棋局。");
             if (daily.granted) {
                 GLog.p("已发放今日地牢之奕首胜奖励！");
@@ -2599,10 +2596,7 @@ public class DungeonChessEventController {
             MetaProgress.recordChessStandaloneRun(finalWave, false);
             ChessRankings.submit(false, finalWave, finalLv, Dungeon.hero != null ? Dungeon.hero.heroClass : null,
                     finalHp, finalHt, finalGold, runSeconds(), reason, lineup);
-            try {
-                Dungeon.deleteGame(GamesInProgress.curSlot, true);
-            } catch (Exception ignored) {
-            }
+            persistFinishedRunForRecovery();
             Game.runOnRenderThread(() -> GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndChessRunResult(
                     false, finalWave, maxWaves(), finalHp, finalHt, finalLv, finalGold, msg, null)));
         }
@@ -2627,6 +2621,22 @@ public class DungeonChessEventController {
         clearSummons();
         selectedUnit = null;
         DungeonChessBattleRunner.cancel();
+    }
+
+    /**
+     * Keep a completed standalone run recoverable until the result window is
+     * dismissed.  The old code deleted the slot before constructing that
+     * window, so a render-thread exception made the run look like a lost save.
+     * Dungeon.saveGameBundle writes chess_run_finished and DungeonChessMode
+     * prunes that marker on the next mode entry.  The result window still does
+     * the final delete when the player leaves it.
+     */
+    private static void persistFinishedRunForRecovery() {
+        try {
+            Dungeon.saveAll();
+        } catch (Exception ignored) {
+            // A failed best-effort save must not mask the already-completed run.
+        }
     }
 
     private static void removeWizard() {

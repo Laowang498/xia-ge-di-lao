@@ -20,6 +20,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.ItemSlot;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
@@ -180,7 +181,8 @@ public class WndRecycling extends Window {
 
 	private boolean usable() {
 		return parent != null && Dungeon.hero == hero && Dungeon.level == level && hero.isAlive()
-				&& hero.ready && level.distance(station, hero.pos) <= 1 && RecyclingStationTile.at(level, station);
+				&& hero.ready && level.distance(station, hero.pos) <= 1
+				&& RecyclingStationTile.at(level, station) && !RecyclingStationTile.isCursed(level, station);
 	}
 
 	private void showItem(Item item) {
@@ -380,7 +382,7 @@ public class WndRecycling extends Window {
 			return null;
 		}
 		if (recycled != null) return recycled[1];
-		if (selected == null) return null;
+		if (selected == null || !selected.isIdentified()) return null;
 		int quantity = EquipmentRecycling.essenceYield(selected.trueLevel());
 		return quantity == 0 ? null : RecyclingMaterial.forTier(EquipmentRecycling.tier(selected), true).quantity(quantity);
 	}
@@ -497,8 +499,9 @@ public class WndRecycling extends Window {
 			action.text(msg("recycle"));
 			center.place(CENTER_X, CENTER_Y, selected, true);
 			int sourceTier = EquipmentRecycling.tier(selected);
+			boolean identified = selected != null && selected.isIdentified();
 			Item base = sourceTier == 0 ? null : RecyclingMaterial.forTier(sourceTier, false);
-			Item enchant = selected != null && EquipmentRecycling.yieldsEnchantEssence(selected)
+			Item enchant = identified && EquipmentRecycling.yieldsEnchantEssence(selected)
 					? new RecyclingMaterial.EnchantEssence() : null;
 			left.place(OFFSET_X + 22, CENTER_Y, recycled == null ? base : recycled[0], recycled != null);
 			right.place(OFFSET_X + 102, CENTER_Y, recycled == null ? enchant : recycled[2], recycled != null);
@@ -508,6 +511,8 @@ public class WndRecycling extends Window {
 			action.enable(selected != null);
 			if (details == null) {
 				if (sourceTier == 0) details = msg("choose_equipment");
+				else if (!identified) details = msg("unidentified_range",
+						EquipmentRecycling.materialMin(sourceTier), EquipmentRecycling.materialMax(sourceTier));
 				else details = msg(enchant == null ? "material_range" : "enchant_range",
 						EquipmentRecycling.materialMin(sourceTier), EquipmentRecycling.materialMax(sourceTier));
 			}
@@ -575,13 +580,28 @@ public class WndRecycling extends Window {
 			return;
 		}
 		if (page == Page.RECYCLE) {
+			EquipmentRecycling.RecycleOutcome outcome;
 			synchronized (EquipmentRecycling.class) {
 				if (!EquipmentRecycling.canSettle(currentRevision)) return;
-				recycled = EquipmentRecycling.recycle(hero, selected);
+				outcome = EquipmentRecycling.recycleAtStation(hero, level, station, selected);
 			}
-			if (recycled != null) saveSettlement();
 			selected = null;
-			notice = msg(recycled == null ? "invalid" : "recycled");
+			if (!outcome.valid) {
+				recycled = null;
+				notice = msg("invalid");
+				refresh();
+				return;
+			}
+			if (outcome.cursed) {
+				recycled = null;
+				saveSettlement();
+				GLog.n(Messages.get(RecyclingStationTile.class, "cursed_triggered"));
+				hide();
+				return;
+			}
+			recycled = outcome.products;
+			saveSettlement();
+			notice = msg("recycled");
 			refresh();
 			return;
 		}

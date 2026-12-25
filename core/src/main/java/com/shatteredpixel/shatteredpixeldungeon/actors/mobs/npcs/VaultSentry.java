@@ -263,9 +263,13 @@ public class VaultSentry extends NPC {
 		bundle.put(SCAN_WIDTH, scanWidth);
 		bundle.put(SCAN_LENGTH, scanLength);
 		bundle.put(SCAN_DIR_IDX, scanDirIdx);
-		bundle.put(SCAN_DIRS_LEN, scanDirs.length);
-		for (int i = 0; i < scanDirs.length; i++){
-			bundle.put(SCAN_DIRS+i, scanDirs[i]);
+		if (scanDirs != null) {
+			bundle.put(SCAN_DIRS_LEN, scanDirs.length);
+			for (int i = 0; i < scanDirs.length; i++){
+				bundle.put(SCAN_DIRS+i, scanDirs[i]);
+			}
+		} else {
+			bundle.put(SCAN_DIRS_LEN, 0);
 		}
 
 		bundle.put(AFTER_SCAN_COOLDOWN, afterScanCooldown);

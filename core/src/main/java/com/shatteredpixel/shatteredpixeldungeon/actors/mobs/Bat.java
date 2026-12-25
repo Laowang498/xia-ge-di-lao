@@ -79,6 +79,11 @@ public class Bat extends Mob {
 	public static final int CHESS_SIPHON_INITIAL_CD = 6;
 	public static final int CHESS_SIPHON_CD = 8;
 
+	/** 棋局常驻吸血：按星级恢复攻击实际伤害的 10%/15%/25%。 */
+	public static int chessLifestealPct(int star) {
+		return star >= 3 ? 25 : star == 2 ? 15 : 10;
+	}
+
 	private int chessSkillCd = -1;
 
 	public int chessSkillCooldownRemaining() {
@@ -155,11 +160,17 @@ public class Bat extends Mob {
 	public int attackProc( Char enemy, int damage ) {
 		damage = super.attackProc( enemy, damage );
 		if (chessUnit != null) {
+			int star = Math.max(1, Math.min(3, chessUnit.star));
+			int actual = enemy != null ? Math.min(damage, Math.max(1, enemy.HP + enemy.shielding())) : damage;
+			float healRatio = chessLifestealPct(star) / 100f;
 			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChessSkillBuffs.BatSiphon siphon =
 					buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChessSkillBuffs.BatSiphon.class);
-			if (siphon != null && damage > 0) {
-				int actual = enemy != null ? Math.min(damage, Math.max(1, enemy.HP + enemy.shielding())) : damage;
-				int reg = Math.min(Math.round(actual * siphon.healRatio()), HT - HP);
+			if (siphon != null) {
+				healRatio += siphon.healRatio();
+				siphon.detach();
+			}
+			if (actual > 0) {
+				int reg = Math.min(Math.round(actual * healRatio), HT - HP);
 				if (reg > 0) {
 					HP += reg;
 					com.shatteredpixel.shatteredpixeldungeon.ChessStats.healed(this, this, reg);
@@ -167,7 +178,6 @@ public class Bat extends Mob {
 						sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(reg), FloatingText.HEALING);
 					}
 				}
-				siphon.detach();
 			}
 			return damage;
 		}

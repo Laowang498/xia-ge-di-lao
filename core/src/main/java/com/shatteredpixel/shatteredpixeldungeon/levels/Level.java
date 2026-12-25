@@ -473,6 +473,8 @@ public abstract class Level implements Bundlable {
 				for (int i = 0; i < 100; i++){
 					int cell = Random.Int(length);
 					if (passable[cell] && !avoid[cell]
+							&& !isInUnopenedLockedRoom(cell)
+							&& !com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.GamblerRoom.isInDuelArena(this, cell)
 							&& Actor.findChar(cell) == null && heaps.get(cell) == null){
 						WoodSpirit spirit = new WoodSpirit();
 						spirit.random();
@@ -523,7 +525,9 @@ public abstract class Level implements Bundlable {
 					int cell = -1;
 					for (int tries = 0; tries < 100; tries++){
 						int c = Random.Int( length() );
-						if (passable[c] && heaps.get( c ) == null && c != entrance && c != exit){
+						if (passable[c] && heaps.get( c ) == null && c != entrance && c != exit
+								&& !isInUnopenedLockedRoom(c)
+								&& !com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.GamblerRoom.isInDuelArena(this, c)){
 							cell = c;
 							break;
 						}
@@ -1314,6 +1318,20 @@ public abstract class Level implements Bundlable {
 				visuals.add( new WindParticle.Wind( i ) );
 				if (i >= width() && water[i-width()]) {
 					visuals.add( new FlowParticle.Flow( i - width() ) );
+				}
+			}
+		}
+		if (customTiles != null) {
+			for (CustomTilemap tile : customTiles) {
+				if (tile instanceof com.shatteredpixel.shatteredpixeldungeon.tiles.RecyclingStationTile) {
+					com.shatteredpixel.shatteredpixeldungeon.tiles.RecyclingStationTile station =
+							(com.shatteredpixel.shatteredpixeldungeon.tiles.RecyclingStationTile) tile;
+					station.clearAura();
+					if (station.isCursed()) {
+						com.shatteredpixel.shatteredpixeldungeon.effects.RecyclingStationFx.CursedAura aura =
+								station.ensureAura(this);
+						if (aura != null) visuals.add(aura);
+					}
 				}
 			}
 		}

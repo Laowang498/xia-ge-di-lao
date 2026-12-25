@@ -14,6 +14,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.deathcave.CrystalMineLeve
 import com.shatteredpixel.shatteredpixeldungeon.levels.deathcave.DeathCaveEventLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Room;
+import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.quest.GululuEventRoom;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.StandardRoom;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap;
@@ -24,6 +25,7 @@ import com.watabou.noosa.Tilemap;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Callback;
 import com.watabou.utils.Random;
+import com.watabou.utils.Rect;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -31,6 +33,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.Map;
 
 /**
  * 死亡洞窟（11~14层主线主题替换）。
@@ -68,6 +71,8 @@ public class DeathCavesLevel extends CavesLevel {
     private final ArrayList<int[]> cartRoutes = new ArrayList<>();
     /** 防止连续踩踏脆弱地块时重复排队重建渲染层。 */
     private volatile boolean customTileRefreshPending;
+    /** 诊断计数：本实例最近一次 create() 触发地形自检重试的次数（正常应为 0）。 */
+    int lastBuildValidationRetries = 0;
 
     @Override
     protected boolean largeLevel() {
@@ -77,6 +82,15 @@ public class DeathCavesLevel extends CavesLevel {
     @Override
     protected boolean wantsBlacksmithQuest() {
         return false;
+    }
+
+    @Override
+    protected ArrayList<Room> initRooms() {
+        ArrayList<Room> initRooms = super.initRooms();
+        if (Dungeon.depth == 14) {
+            initRooms.add(new GululuEventRoom());
+        }
+        return initRooms;
     }
 
     /** 死亡洞窟使用豺狼洞窟变体（骨骼/碎石/矿洞感），再叠加矿洞地板覆盖层。 */
@@ -99,144 +113,56 @@ public class DeathCavesLevel extends CavesLevel {
         gululuRoomWidth = GULULU_ROOM_SIZE;
         gululuRoomHeight = GULULU_ROOM_SIZE;
 
-        if (Dungeon.depth == 14) buildGululuRoom();
+        if (Dungeon.depth == 14 && !registerGululuRoom()) {
+            lastBuildValidationRetries++;
+            return false;
+        }
         markSpecialRoomCells();
         clearGrassOutsideSpecialRooms();
         buildMinecartRoutes();
         buildFragileGround();
         rebuildDeathCaveVisuals();
         rebuildDeathCaveWalls();
+        if (!validateGeneratedTerrain()) {
+            lastBuildValidationRetries++;
+            return false;
+        }
         return true;
     }
 
     /**
-     * 第14层咕璐璐事件房。
+     * 登记第 14 层原生生成的咕璐璐事件房（GululuEventRoom）。
      *
-     * 2026-11-24 修复（连通性重大错误）：
-     * 旧实现是在 super.build() 画完所有房间之后，直接在地图中心硬抠 11×11。
-     * 中心早已被普通房/连接房占满，结果一次会压掉最多 9 个既有房间的墙体/地板/门；
-     * 随后 connectGululuRoom 又把“第一块可走格”当出口——包括四角外侧和别的房间的草地，
-     * 于是门被开在角落里（角落门没有正交室内邻居），事件房实际被封死，周边房间也被切碎。
-     *
-     * 新实现不再新抠房间，而是接管一间已经存在且已连通的普通房间：
-     *  - 外框和原有门全部保留，事件房天然连通，不影响其它房间；
-     *  - 隐藏门改成普通门，避免主线事件入口被藏起来；
-     *  - 优先选择离地图中心最近、尺寸 ≥7×7、且没有楼梯/物品/单位的普通房间。
+     * 2026-12-24 根因修复：
+     * 此前两版方案（先在地图中心硬抠 11×11，后改为 super.build() 后接管一间普通房间并把非门边格全部改回墙）
+     * 都会在事后改写已绘制地形：当载体普通房与邻居发生了 RegularPainter.mergeRooms 合并，或与走廊/路障房通过
+     * TUNNEL/EMPTY/WATER/BARRICADE 相连时，事后刷墙会把通道彻底封死，造成整片区域、出口或事件房不可达及走廊截断。
+     * 现改为在 initRooms() 中原生加入 GululuEventRoom（同原版 BlacksmithRoom），禁用 merge/水/草/陷阱/随机刷怪掉物，
+     * 由 Builder 与 Painter 一次性完成布局与绘门，build() 仅登记其坐标范围并纳入 specialCells 保护。
      */
-    private void buildGululuRoom() {
-        Room host = findGululuHostRoom();
-        if (host == null) {
-            // 没有任何可安全接管的房间：宁可不生成，也绝不破坏既有房间与连通
-            com.watabou.utils.DeviceCompat.log("DeathCaves",
-                    "Gululu room skipped: no usable host room at depth " + Dungeon.depth);
-            return;
-        }
-
-        gululuRoomLeft = host.left;
-        gululuRoomTop = host.top;
-        gululuRoomWidth = host.width();
-        gululuRoomHeight = host.height();
-        convertToGululuRoom(host);
-        setupGululuEntrance(gululuRoomLeft, gululuRoomTop);
-    }
-
-    /** 选择离地图中心最近、尺寸够大、已连通、且没有楼梯/物品/单位的普通房间作为事件房载体。 */
-    private Room findGululuHostRoom() {
-        if (rooms == null) return null;
-        Room best = null;
-        int bestScore = Integer.MAX_VALUE;
+    private boolean registerGululuRoom() {
+        if (rooms == null) return false;
+        GululuEventRoom eventRoom = null;
         for (Room room : rooms) {
-            if (room == null || room == roomEntrance || room == roomExit) continue;
-            if (room.isEntrance() || room.isExit()) continue;
-            if (!(room instanceof StandardRoom)) continue;
-            if (room.width() < 7 || room.height() < 7) continue;
-            if (!gululuHostRoomUsable(room)) continue;
-
-            int dist = Math.max(Math.abs(room.left + room.width() / 2 - width / 2),
-                    Math.abs(room.top + room.height() / 2 - height / 2));
-            // 先近后大：同距离时选尺寸更大的房间，保证事件房不憋屈
-            int score = dist * 100 - Math.min(room.width(), room.height());
-            if (score < bestScore) {
-                bestScore = score;
-                best = room;
+            if (room instanceof GululuEventRoom) {
+                eventRoom = (GululuEventRoom) room;
+                break;
             }
         }
-        return best;
-    }
+        if (eventRoom == null) return false;
 
-    /** 载体房间：不能压楼梯/过渡/轨道/物品/已有单位，且至少要有一扇门（普通门或隐藏门）。 */
-    private boolean gululuHostRoomUsable(Room room) {
-        boolean hasDoor = false;
-        for (int y = room.top; y <= room.bottom; y++) {
-            for (int x = room.left; x <= room.right; x++) {
-                int cell = x + y * width;
-                int t = map[cell];
-                if (t == Terrain.ENTRANCE || t == Terrain.ENTRANCE_SP
-                        || t == Terrain.EXIT || t == Terrain.LOCKED_EXIT || t == Terrain.UNLOCKED_EXIT) {
-                    return false;
-                }
-                if (transitionAt(x, y) || railCells.contains(cell) || heaps.get(cell) != null) return false;
-                for (Mob mob : mobs) {
-                    if (mob != null && mob.pos == cell) return false;
-                }
-                boolean edge = x == room.left || x == room.right || y == room.top || y == room.bottom;
-                //只把“免费门”算作可用出口：若房间唯一通道是水晶门/铁门锁，事件本身会被钥匙卡住，
-                //玩家可能把唯一钥匙用在别处导致事件进不去。锁门在 convertToGululuRoom 里会保留，
-                //所以隔壁钥匙房的连通不受影响（2026-11-26 修钥匙房不可达）
-                if (edge && (t == Terrain.DOOR || t == Terrain.OPEN_DOOR || t == Terrain.SECRET_DOOR)) {
-                    hasDoor = true;
+        gululuRoomLeft = eventRoom.left;
+        gululuRoomTop = eventRoom.top;
+        gululuRoomWidth = eventRoom.width();
+        gululuRoomHeight = eventRoom.height();
+        for (int y = eventRoom.top; y <= eventRoom.bottom; y++) {
+            for (int x = eventRoom.left; x <= eventRoom.right; x++) {
+                if (x >= 0 && x < width && y >= 0 && y < height) {
+                    specialCells.add(x + y * width);
                 }
             }
         }
-        return hasDoor;
-    }
-
-    /** 把载体房间改造成事件房：外框与门保留，内部清成空地；隐藏门改成普通门保证可进。 */
-    private void convertToGululuRoom(Room room) {
-        for (int y = room.top; y <= room.bottom; y++) {
-            for (int x = room.left; x <= room.right; x++) {
-                int cell = x + y * width;
-                boolean edge = x == room.left || x == room.right || y == room.top || y == room.bottom;
-                if (edge) {
-                    int t = map[cell];
-                    if (t == Terrain.SECRET_DOOR) {
-                        // 主线事件房不藏门：否则玩家搜不到入口，等于事件不存在
-                        map[cell] = Terrain.DOOR;
-                    } else if (!isDoorTerrain(t)) {
-                        //2026-11-26 修钥匙房不可达：铁门锁/水晶门/英雄锁门也是门。
-                        //旧版只认 DOOR/OPEN_DOOR，事件房载体若恰好是钥匙房隔壁那间，
-                        //水晶门会被改成墙，钥匙房整间被封死（无门可达）。
-                        map[cell] = Terrain.WALL;
-                    }
-                } else {
-                    map[cell] = Terrain.EMPTY;
-                }
-                specialCells.add(cell);
-                traps.remove(cell);
-                plants.remove(cell);
-            }
-        }
-    }
-
-    /**
-     * 事件类型在第14层生成时固定（玩家不可见），据此在房间角落放置通往对应支线的向下入口。
-     * 入口在接取任务前由 activateTransition 拦截。
-     */
-    private void setupGululuEntrance(int left, int top) {
-        if (Dungeon.deathCaveGululuEventType == DeathCaveEventLevel.EVENT_NONE) {
-            Dungeon.deathCaveGululuEventType = Random.Int(2) == 0
-                    ? DeathCaveEventLevel.EVENT_MINE : DeathCaveEventLevel.EVENT_CHESS;
-        }
-        int branch = Dungeon.deathCaveGululuEventType == DeathCaveEventLevel.EVENT_MINE
-                ? CrystalMineLevel.BRANCH : ChessEventLevel.BRANCH;
-
-        int corner = (left + 1) + (top + 1) * width;
-        map[corner] = Terrain.EXIT;
-        specialCells.add(corner);
-        transitions.add(new LevelTransition(this, corner,
-                LevelTransition.Type.BRANCH_EXIT,
-                DeathCaveEventLevel.EFFECTIVE_DEPTH, branch,
-                LevelTransition.Type.BRANCH_ENTRANCE));
+        return true;
     }
 
     @Override
@@ -279,9 +205,8 @@ public class DeathCavesLevel extends CavesLevel {
                 || t == Terrain.SECRET_DOOR || t == Terrain.CRYSTAL_DOOR || t == Terrain.HERO_LKD_DR;
     }
 
-    /** 从入口做一次地形连通性 flood fill（读档修复用；buildFlagMaps 之后 passable/water 已就绪）。 */
+    /** 从入口做一次地形连通性 flood fill（读档修复用；正确支持水格、8 向行走与门格）。 */
     private boolean[] computeReachableCells() {
-        boolean[] reachable = new boolean[length()];
         int start = -1;
         for (LevelTransition t : transitions) {
             if (t.type == LevelTransition.Type.REGULAR_ENTRANCE) {
@@ -289,36 +214,226 @@ public class DeathCavesLevel extends CavesLevel {
                 break;
             }
         }
-        if (start < 0 || start >= length() || !passable[start]) {
+        if (start < 0 || start >= length() || !isFreeVisibleTerrain(start)) {
             start = -1;
             for (LevelTransition t : transitions) {
                 int c = t.cell();
-                if (c >= 0 && c < length() && passable[c]) {
+                if (c >= 0 && c < length() && isFreeVisibleTerrain(c)) {
                     start = c;
                     break;
                 }
             }
         }
         if (start < 0) start = entrance();
-        if (start < 0 || start >= length() || !passable[start]) return reachable;
-        ArrayDeque<Integer> queue = new ArrayDeque<>();
-        reachable[start] = true;
-        queue.addLast(start);
-        int[] dirs = {-1, 1, -width, width};
-        while (!queue.isEmpty()) {
-            int cur = queue.removeFirst();
-            for (int d : dirs) {
-                int next = cur + d;
-                if (next < width || next >= length() - width) continue;
-                if ((d == -1 || d == 1) && next / width != cur / width) continue;
-                if (reachable[next]) continue;
-                if (next < 0 || next >= length() || !passable[next]) continue;
-                if (water != null && water[next]) continue;
-                reachable[next] = true;
-                queue.addLast(next);
+        return flood8Terrain(start, false, null);
+    }
+
+    private boolean isFreeVisibleTerrain(int cell) {
+        if (cell < 0 || cell >= length()) return false;
+        int t = map[cell];
+        if (t == Terrain.CHASM) return false;
+        if (t == Terrain.DOOR || t == Terrain.OPEN_DOOR || t == Terrain.TRAP || t == Terrain.WELL) {
+            return true;
+        }
+        return (Terrain.flags[t] & Terrain.PASSABLE) != 0;
+    }
+
+    private boolean isAllDoorsTerrain(int cell) {
+        if (cell < 0 || cell >= length()) return false;
+        int t = map[cell];
+        if (t == Terrain.CHASM) return false;
+        if (isDoorTerrain(t) || t == Terrain.BARRICADE || t == Terrain.BOOKSHELF) {
+            return true;
+        }
+        return isFreeVisibleTerrain(cell);
+    }
+
+    /** 仅基于 map[] 的 8 向 BFS（可在 buildFlagMaps 之前安全调用）。 */
+    private boolean[] flood8Terrain(int start, boolean allowAllDoors, HashSet<Integer> blocked) {
+        boolean[] vis = new boolean[length()];
+        if (start < 0 || start >= vis.length) return vis;
+        if (blocked != null && blocked.contains(start)) return vis;
+        boolean startOk = allowAllDoors ? isAllDoorsTerrain(start) : isFreeVisibleTerrain(start);
+        if (!startOk) return vis;
+        ArrayDeque<Integer> q = new ArrayDeque<>();
+        vis[start] = true;
+        q.addLast(start);
+        int[] dx = {-1, 0, 1, -1, 1, -1, 0, 1};
+        int[] dy = {-1, -1, -1, 0, 0, 1, 1, 1};
+        while (!q.isEmpty()) {
+            int cur = q.removeFirst();
+            int cx = cur % width, cy = cur / width;
+            for (int i = 0; i < 8; i++) {
+                int nx = cx + dx[i], ny = cy + dy[i];
+                if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+                int next = nx + ny * width;
+                if (vis[next]) continue;
+                if (blocked != null && blocked.contains(next)) continue;
+                boolean ok = allowAllDoors ? isAllDoorsTerrain(next) : isFreeVisibleTerrain(next);
+                if (!ok) continue;
+                vis[next] = true;
+                q.addLast(next);
             }
         }
-        return reachable;
+        return vis;
+    }
+
+    private int countFlood8Terrain(int start, boolean allowAllDoors, HashSet<Integer> blocked) {
+        boolean[] vis = flood8Terrain(start, allowAllDoors, blocked);
+        int count = 0;
+        for (boolean b : vis) if (b) count++;
+        return count;
+    }
+
+    private boolean[] flood8TerrainWithChasm(int start) {
+        boolean[] vis = new boolean[length()];
+        if (start < 0 || start >= vis.length) return vis;
+        ArrayDeque<Integer> q = new ArrayDeque<>();
+        vis[start] = true;
+        q.addLast(start);
+        int[] dx = {-1, 0, 1, -1, 1, -1, 0, 1};
+        int[] dy = {-1, -1, -1, 0, 0, 1, 1, 1};
+        while (!q.isEmpty()) {
+            int cur = q.removeFirst();
+            int cx = cur % width, cy = cur / width;
+            for (int i = 0; i < 8; i++) {
+                int nx = cx + dx[i], ny = cy + dy[i];
+                if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+                int next = nx + ny * width;
+                if (vis[next]) continue;
+                if (!isAllDoorsTerrain(next) && map[next] != Terrain.CHASM) continue;
+                vis[next] = true;
+                q.addLast(next);
+            }
+        }
+        return vis;
+    }
+
+    /**
+     * 生成期严格地形与连通性校验门禁：
+     * 确保入口/出口、第14层事件房与支线入口、全部房间连接、全部非深渊可行走区域、门格几何与铁轨均无错误。
+     * 任一条件不满足即返回 false，由 Level.create() 整层重试。
+     */
+    private boolean validateGeneratedTerrain() {
+        if (map == null || width <= 2 || height <= 2) return false;
+        int ent = entrance();
+        int ex = exit();
+        if (!isFreeVisibleTerrain(ent) || !isFreeVisibleTerrain(ex)) return false;
+
+        boolean[] freeVis = flood8Terrain(ent, false, null);
+        boolean[] allDoors = flood8Terrain(ent, true, null);
+        if (!freeVis[ex]) return false;
+
+        for (LevelTransition tr : transitions) {
+            int c = tr.cell();
+            if (!isFreeVisibleTerrain(c) || !freeVis[c]) return false;
+        }
+
+        if (Dungeon.depth == 14) {
+            if (gululuRoomLeft < 0 || gululuRoomTop < 0) return false;
+            int gc = gululuRoomCenter();
+            if (!isFreeVisibleTerrain(gc) || !freeVis[gc]) return false;
+            boolean hasBranchExit = false;
+            for (LevelTransition tr : transitions) {
+                if (tr.type == LevelTransition.Type.BRANCH_EXIT
+                        && (tr.destBranch == CrystalMineLevel.BRANCH || tr.destBranch == ChessEventLevel.BRANCH)) {
+                    int bc = tr.cell();
+                    if (bc < 0 || bc >= length() || map[bc] != Terrain.EXIT || !freeVis[bc]) return false;
+                    hasBranchExit = true;
+                    break;
+                }
+            }
+            if (!hasBranchExit) return false;
+        }
+
+        if (rooms != null) {
+            for (Room r : rooms) {
+                if (r == null) continue;
+                int walkableCount = 0;
+                boolean anyAll = false;
+                boolean anyFreeVis = false;
+                for (int y = r.top + 1; y < r.bottom; y++) {
+                    for (int x = r.left + 1; x < r.right; x++) {
+                        if (x < 0 || y < 0 || x >= width || y >= height) continue;
+                        int c = x + y * width;
+                        if (isFreeVisibleTerrain(c)) {
+                            walkableCount++;
+                            if (allDoors[c]) anyAll = true;
+                            if (freeVis[c]) anyFreeVis = true;
+                        }
+                    }
+                }
+                String rName = r.getClass().getSimpleName();
+                boolean levitationPuzzle = rName.equals("TrapsRoom") || rName.equals("SecretChestChasmRoom");
+                if (walkableCount > 0 && !levitationPuzzle && !anyAll) return false;
+                if (walkableCount > 0 && r instanceof StandardRoom && feeling != Feeling.SECRETS && !anyFreeVis) {
+                    return false;
+                }
+
+                for (Map.Entry<Room, Room.Door> e : r.connected.entrySet()) {
+                    Room n = e.getKey();
+                    Room.Door d = e.getValue();
+                    if (n == null || d == null || d.type == Room.Door.Type.WALL) continue;
+                    if (System.identityHashCode(r) > System.identityHashCode(n)) continue;
+                    Rect inter = r.intersect(n);
+                    boolean hasCrossing = false;
+                    boolean vertWall = (inter.left == inter.right);
+                    for (int y = inter.top; y <= inter.bottom && !hasCrossing; y++) {
+                        for (int x = inter.left; x <= inter.right; x++) {
+                            if (x < 0 || y < 0 || x >= width || y >= height) continue;
+                            int c = x + y * width;
+                            if (!isAllDoorsTerrain(c)) continue;
+                            if (vertWall) {
+                                if (x > 0 && x + 1 < width
+                                        && (isAllDoorsTerrain(c - 1) || map[c - 1] == Terrain.CHASM)
+                                        && (isAllDoorsTerrain(c + 1) || map[c + 1] == Terrain.CHASM)) {
+                                    hasCrossing = true;
+                                    break;
+                                }
+                            } else {
+                                if (y > 0 && y + 1 < height
+                                        && (isAllDoorsTerrain(c - width) || map[c - width] == Terrain.CHASM)
+                                        && (isAllDoorsTerrain(c + width) || map[c + width] == Terrain.CHASM)) {
+                                    hasCrossing = true;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    if (!hasCrossing) return false;
+                }
+            }
+        }
+
+        // 不允许存在被墙体完全封死的不可达可行走地块
+        boolean[] withChasm = null;
+        for (int c = 0; c < length(); c++) {
+            if (isFreeVisibleTerrain(c) && !allDoors[c]) {
+                if (withChasm == null) withChasm = flood8TerrainWithChasm(ent);
+                if (!withChasm[c]) return false;
+            }
+        }
+
+        // 不允许存在角落门/死路门（门两侧必须至少有一对相对非实心格）
+        for (int c = 0; c < length(); c++) {
+            if (!isDoorTerrain(map[c])) continue;
+            int x = c % width, y = c / width;
+            if (x <= 0 || y <= 0 || x >= width - 1 || y >= height - 1) return false;
+            boolean horiz = (isAllDoorsTerrain(c - 1) || map[c - 1] == Terrain.CHASM)
+                    && (isAllDoorsTerrain(c + 1) || map[c + 1] == Terrain.CHASM);
+            boolean vert = (isAllDoorsTerrain(c - width) || map[c - width] == Terrain.CHASM)
+                    && (isAllDoorsTerrain(c + width) || map[c + width] == Terrain.CHASM);
+            if (!horiz && !vert) return false;
+        }
+
+        // 铁轨格不得落在门/墙/水/深渊/不可达区
+        for (int rc : railCells) {
+            if (rc < 0 || rc >= length()) return false;
+            int t = map[rc];
+            if (!walkable(rc) || isDoorTerrain(t) || !allDoors[rc]) return false;
+        }
+
+        return true;
     }
 
     /** 事件房外墙上可开门的格子（排除四角：角落门没有正交室内邻居，开了也进不去）。 */
@@ -439,6 +554,25 @@ public class DeathCavesLevel extends CavesLevel {
         int bottom = gululuRoomTop + gululuRoomHeight - 1;
         if (right >= width || bottom >= height) return;
 
+        boolean changed = false;
+
+        // 1) 先封掉非法死路门/角落门（门两侧必须至少有一对相对可通行格：左右或上下）
+        for (int y = gululuRoomTop; y <= bottom; y++) {
+            for (int x = gululuRoomLeft; x <= right; x++) {
+                if (x != gululuRoomLeft && x != right && y != gululuRoomTop && y != bottom) continue;
+                int cell = x + y * width;
+                if (!isDoorTerrain(map[cell])) continue;
+                boolean horiz = x > 0 && x + 1 < width
+                        && isAllDoorsTerrain(cell - 1) && isAllDoorsTerrain(cell + 1);
+                boolean vert = y > 0 && y + 1 < height
+                        && isAllDoorsTerrain(cell - width) && isAllDoorsTerrain(cell + width);
+                if (!horiz && !vert) {
+                    map[cell] = Terrain.WALL;
+                    changed = true;
+                }
+            }
+        }
+
         boolean[] reachable = computeReachableCells();
         boolean interiorReachable = false;
         for (int y = gululuRoomTop + 1; y < bottom && !interiorReachable; y++) {
@@ -449,26 +583,12 @@ public class DeathCavesLevel extends CavesLevel {
                 }
             }
         }
-        if (interiorReachable) return;
-
-        boolean changed = false;
-
-        // 1) 封掉死路门：正交可走邻居不足 2 个的门没有连接意义（旧版四角门就在这里）
-        for (int y = gululuRoomTop; y <= bottom; y++) {
-            for (int x = gululuRoomLeft; x <= right; x++) {
-                if (x != gululuRoomLeft && x != right && y != gululuRoomTop && y != bottom) continue;
-                int cell = x + y * width;
-                if (!isDoorTerrain(map[cell])) continue;
-                int open = 0;
-                if (x > 0 && passable[cell - 1]) open++;
-                if (x + 1 < width && passable[cell + 1]) open++;
-                if (y > 0 && passable[cell - width]) open++;
-                if (y + 1 < height && passable[cell + width]) open++;
-                if (open < 2) {
-                    map[cell] = Terrain.WALL;
-                    changed = true;
-                }
+        if (interiorReachable) {
+            if (changed) {
+                buildFlagMaps();
+                relocateMobsOffWalls();
             }
+            return;
         }
 
         // 2) 在非角落外墙上找一扇“门外已连通”的门；优先门外不在任何房间内
@@ -565,11 +685,11 @@ public class DeathCavesLevel extends CavesLevel {
                 + (gululuRoomTop + gululuRoomHeight / 2) * width;
     }
 
-    /** 记录所有非普通房间的格子，脆弱地块不得落入这些区域。 */
+    /** 记录所有非普通房间与咕璐璐事件房的格子，轨道与脆弱地块不得落入这些区域。 */
     private void markSpecialRoomCells() {
         if (rooms == null) return;
         for (Room room : rooms) {
-            if (room instanceof StandardRoom) continue;
+            if (room instanceof StandardRoom && !(room instanceof GululuEventRoom)) continue;
             for (int y = room.top; y <= room.bottom; y++) {
                 for (int x = room.left; x <= room.right; x++) {
                     if (x >= 0 && x < width && y >= 0 && y < height) {
@@ -703,17 +823,16 @@ public class DeathCavesLevel extends CavesLevel {
         return route;
     }
 
-    /** BFS 可经过的格子：普通地面 + 普通门；不含特殊房间、楼梯、水、深渊、上锁/隐藏门。 */
+    /** BFS 可经过的格子：普通地面；不含特殊房间、楼梯、水、深渊、任何门（确保轨道绝不压门）及单位/物品格。 */
     private boolean routeSearchCell(int cell) {
         if (cell < 0 || cell >= length() || specialCells.contains(cell)) return false;
         if (isInUnopenedLockedRoom(cell)) return false;
-        if (heaps.get(cell) != null) return false;
+        if (heaps.get(cell) != null || findMob(cell) != null) return false;
         int t = map[cell];
         if (t == Terrain.WATER || t == Terrain.CHASM) return false;
         if (t == Terrain.ENTRANCE || t == Terrain.ENTRANCE_SP || t == Terrain.EXIT
                 || t == Terrain.LOCKED_EXIT || t == Terrain.UNLOCKED_EXIT) return false;
-        if (t == Terrain.LOCKED_DOOR || t == Terrain.CRYSTAL_DOOR || t == Terrain.SECRET_DOOR) return false;
-        if (t == Terrain.DOOR || t == Terrain.OPEN_DOOR) return true;
+        if (isDoorTerrain(t) || t == Terrain.BARRICADE || t == Terrain.BOOKSHELF) return false;
         if (t == Terrain.MINE_CRYSTAL || t == Terrain.MINE_BOULDER
                 || t == Terrain.STATUE || t == Terrain.STATUE_SP
                 || t == Terrain.PEDESTAL || t == Terrain.ALCHEMY
@@ -763,7 +882,8 @@ public class DeathCavesLevel extends CavesLevel {
         //2026-11-24：掘进段不得穿过任何既有房间（含普通房/连接房），否则会在房间墙上打出无门缺口
         if (roomAtCell(cell)) return false;
         if (isInUnopenedLockedRoom(cell)) return false;
-        if (heaps.get(cell) != null) return false;
+        if (heaps.get(cell) != null || findMob(cell) != null) return false;
+        if (touchesDoorOrTransition(cell)) return false;
         int t = map[cell];
         if (t == Terrain.WATER || t == Terrain.CHASM
                 || t == Terrain.ENTRANCE || t == Terrain.ENTRANCE_SP || t == Terrain.EXIT
@@ -953,33 +1073,72 @@ public class DeathCavesLevel extends CavesLevel {
         return route;
     }
 
-    private int localDistance(int a, int b) {
-        return Math.abs(a % width - b % width) + Math.abs(a / width - b / width);
-    }
-
-    /** 脆弱地块：任意五格距离范围内最多放两格。 */
+    /** 脆弱地块：任意五格距离范围内最多放两格，且全局坍塌后保证所有原本可达区域依然完全连通。 */
     private void buildFragileGround() {
+        int ent = entrance();
+        boolean[] baseFreeVis = flood8Terrain(ent, false, null);
+        boolean[] baseAllDoors = flood8Terrain(ent, true, null);
+        int baseFreeVisCount = 0;
+        int baseAllDoorsCount = 0;
+        for (boolean b : baseFreeVis) if (b) baseFreeVisCount++;
+        for (boolean b : baseAllDoors) if (b) baseAllDoorsCount++;
+        if (baseFreeVisCount <= 1) return;
+
         int desired = 12 + Random.Int(7);
         for (int attempt = 0; attempt < desired * 80 && fragileCells.size() < desired; attempt++) {
             int cell = Random.Int(length());
             if (!fragileAllowed(cell)) continue;
+            if (!baseFreeVis[cell]) continue;
+            if (touchesDoorOrTransition(cell)) continue;
+            boolean tooClose = false;
             int nearby = 0;
-            for (int other : fragileCells) if (localDistance(cell, other) <= 5) nearby++;
-            if (nearby >= 2) continue;
+            for (int other : fragileCells) {
+                int dx = Math.abs(cell % width - other % width);
+                int dy = Math.abs(cell / width - other / width);
+                if (Math.max(dx, dy) <= 1) {
+                    tooClose = true;
+                    break;
+                }
+                if (dx + dy <= 5) nearby++;
+            }
+            if (tooClose || nearby >= 2) continue;
+
+            // 精确割集校验：把全部已选脆弱地块 + 当前候选格同时视作深渊，
+            // 校验所有原本可达的非脆弱格仍 100% 连通，从数学上杜绝“踩塌断路”。
             fragileCells.add(cell);
+            boolean preserves = countFlood8Terrain(ent, false, fragileCells) == baseFreeVisCount - fragileCells.size()
+                    && countFlood8Terrain(ent, true, fragileCells) == baseAllDoorsCount - fragileCells.size();
+            if (!preserves) {
+                fragileCells.remove(cell);
+                continue;
+            }
             fragileSteps.put(cell, 0);
         }
     }
 
+    private boolean touchesDoorOrTransition(int cell) {
+        int x = cell % width, y = cell / width;
+        if (transitionAt(x, y)) return true;
+        int[][] dirs = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+        for (int[] d : dirs) {
+            int nx = x + d[0], ny = y + d[1];
+            if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+            int n = nx + ny * width;
+            if (isDoorTerrain(map[n]) || transitionAt(nx, ny)) return true;
+        }
+        return false;
+    }
+
     /**
      * 脆弱地块只能放在开阔普通地面上：
-     * 不能是门/楼梯/井/祭坛/雕像/特殊房间/锁房/矿脉/陷阱/物品，且 3×3 内至少 6 格普通地面。
+     * 不能是门/楼梯/井/祭坛/雕像/特殊房间/锁房/矿脉/陷阱/物品/单位，且 3×3 内至少 6 格普通地面。
      * 这样坍塌后不会把唯一通道、楼梯或房门变成深渊。
      */
     private boolean fragileAllowed(int cell) {
         if (!fragileShapeOk(cell)) return false;
-        //生成时避免压在物品/植物/陷阱上；读档清洗不检查这些（它们可能是后来生成的）
-        return plants.get(cell) == null && traps.get(cell) == null && heaps.get(cell) == null;
+        //生成时避免压在物品/植物/陷阱/单位上；读档清洗不检查这些（它们可能是后来生成的）
+        return plants.get(cell) == null && traps.get(cell) == null
+                && heaps.get(cell) == null && findMob(cell) == null;
     }
 
     /** 脆弱地块的地形/空间形状校验（不含物品检查，读档清洗也复用）。 */
@@ -1105,11 +1264,33 @@ public class DeathCavesLevel extends CavesLevel {
         return (mask & 0x55) == 0 ? 46 : WALL_FRAMES[mask];
     }
 
+    /** 运行期任意地形改写（炸墙/挖墙/烧门/注水/陷阱显形/坍塌等）同步刷新岩壁与矿洞地板覆盖层。 */
+    @Override
+    public void updateCellFlags(int cell) {
+        super.updateCellFlags(cell);
+        refreshWallArea(cell);
+        refreshFloorCell(cell);
+    }
+
     /** 隐藏门被发现/墙体变化后，只刷新该格与 8 邻格的岩壁连接。 */
     @Override
     public void discover(int cell) {
         super.discover(cell);
         refreshWallArea(cell);
+        refreshFloorCell(cell);
+    }
+
+    private void refreshFloorCell(int cell) {
+        if (customTiles == null || customTiles.isEmpty() || cell < 0 || cell >= length()) return;
+        int value = (isFloorOverlayCell(cell) && (traps == null || traps.get(cell) == null))
+                ? Math.abs((cell % width) * 7 + (cell / width) * 13) % 3
+                : -1;
+        for (CustomTilemap v : new ArrayList<>(customTiles)) {
+            if (v instanceof DeathCaveOverlay && ((DeathCaveOverlay) v).isFloor()) {
+                ((DeathCaveOverlay) v).setCell(cell, value);
+                return;
+            }
+        }
     }
 
     private void refreshWallArea(int cell) {
@@ -1379,12 +1560,30 @@ public class DeathCavesLevel extends CavesLevel {
         }
         //旧档修复：旧版硬抠中心房可能把事件房封死（角落门），这里补一扇合法门
         repairGululuRoomOnLoad();
-        //旧档清洗：旧版可能把脆弱地块放在门/楼梯/井/1格宽走廊上，坍塌会断路，直接移除
+        //旧档清洗：旧版可能把脆弱地块放在门/楼梯/井/1格宽走廊或关键割点上，坍塌会断路，直接移除
+        int ent = entrance();
+        boolean[] baseFreeVis = flood8Terrain(ent, false, null);
+        boolean[] baseAllDoors = flood8Terrain(ent, true, null);
+        int baseFreeVisCount = 0;
+        int baseAllDoorsCount = 0;
+        for (boolean b : baseFreeVis) if (b) baseFreeVisCount++;
+        for (boolean b : baseAllDoors) if (b) baseAllDoorsCount++;
+        HashSet<Integer> keptFragile = new HashSet<>();
         Iterator<Integer> fit = fragileCells.iterator();
         while (fit.hasNext()) {
             int c = fit.next();
-            if (!fragileShapeOk(c) || heaps.get(c) != null
-                    || plants.get(c) != null || traps.get(c) != null) {
+            if (!fragileShapeOk(c) || touchesDoorOrTransition(c) || heaps.get(c) != null
+                    || plants.get(c) != null || traps.get(c) != null
+                    || !baseFreeVis[c]) {
+                fit.remove();
+                fragileSteps.remove(c);
+                continue;
+            }
+            keptFragile.add(c);
+            boolean preserves = countFlood8Terrain(ent, false, keptFragile) == baseFreeVisCount - keptFragile.size()
+                    && countFlood8Terrain(ent, true, keptFragile) == baseAllDoorsCount - keptFragile.size();
+            if (!preserves) {
+                keptFragile.remove(c);
                 fit.remove();
                 fragileSteps.remove(c);
             }

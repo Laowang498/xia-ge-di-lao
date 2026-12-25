@@ -522,6 +522,24 @@ public class SurfaceScene extends PixelScene {
 					scale.set(skin.scale);
 					return;
 				}
+				if (skin != null && "deepseek_maid".equals(skin.id)){
+					texture.filter(com.watabou.glwrap.Texture.LINEAR, com.watabou.glwrap.Texture.NEAREST);
+					TextureFilm film = new TextureFilm(texture, 192, 192);
+					Animation win = new Animation(12, true);
+					win.frames(film, seqFrames(48));
+					play(win);
+					scale.set(28.8f / 192f);
+					return;
+				}
+				if (skin != null && "phoebe".equals(skin.id)){
+					texture.filter(com.watabou.glwrap.Texture.LINEAR, com.watabou.glwrap.Texture.NEAREST);
+					TextureFilm film = new TextureFilm(texture, 192, 192);
+					Animation win = new Animation(10, true);
+					win.frames(film, seqFrames(72));
+					play(win);
+					scale.set(28.8f / 192f);
+					return;
+				}
 				if (skin != null && skin.isHd()){
 					TextureFilm film = new TextureFilm( texture, skin.frameSize, skin.frameSize );
 					int cols = skin.cols > 0 ? skin.cols : HeroSprite.HD_COLS;
@@ -563,12 +581,20 @@ public class SurfaceScene extends PixelScene {
 				frame( frame );
 			}
 
+		private static Integer[] seqFrames( int count ){
+			Integer[] frames = new Integer[count];
+			for (int i = 0; i < count; i++) frames[i] = i;
+			return frames;
+		}
+
 		/** 装备高清皮肤时取皮肤图集，否则用原版职业头像图集 */
 		private static String sheetFor( HeroClass cl ){
 			HeroSkin skin = HeroSkin.equippedFor( cl );
 			if (LittleSkullSkin.is(skin)) return LittleSkullSkin.VICTORY;
 			if (skin != null && HeroSkin.ELF_SUCCUBUS.equals(skin.id)) return Assets.Sprites.SUCCUBUS_VICTORY;
 			if (skin != null && HeroSkin.JIANXIAN_LEGEND.equals( skin.id )) return Assets.Sprites.JIANXIAN_VICTORY;
+			if (skin != null && "deepseek_maid".equals(skin.id)) return Assets.Sprites.STRONGMAN_DEEPSEEK_VICTORY;
+			if (skin != null && "phoebe".equals(skin.id)) return Assets.Sprites.CLERIC_PHOEBE_VICTORY;
 			return skin != null && skin.isHd() ? skin.sheet : Assets.Sprites.AVATARS;
 		}
 	}

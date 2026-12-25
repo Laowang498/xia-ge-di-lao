@@ -435,9 +435,12 @@ public class Dungeon {
 	/** 第 25 层「七宗罪——色欲」替代古神的生成开关。 */
 	public static final boolean HUYIN_FINAL_BOSS_ENABLED = true;
 	public static final boolean PUCCI_FINAL_BOSS_ENABLED = true;
+	/** 第五阶段龙泉驿巨龙开关。正式美术仍在占位阶段，玩法开关先固定开启。 */
+	public static final boolean LONGQUANYI_DRAGON_FINAL_BOSS_ENABLED = true;
 	public static final int HALLS_BOSS_YOG = 0;
 	public static final int HALLS_BOSS_HUYIN = 1;
 	public static final int HALLS_BOSS_PUCCI = 2;
+	public static final int HALLS_BOSS_DRAGON = 3;
 	private static int hallsBossThisRun = HALLS_BOSS_YOG;
 	private static boolean huYinThisRun;
 	private static boolean hallsAltarSpent;
@@ -904,7 +907,7 @@ public class Dungeon {
 		//读档走 restoreGame 直接恢复该键，绝不重掷、也不再次增减连局计数。
 		rollSnowfieldForNewRun();
 		rollDeathCaveForNewRun();
-		if (HUYIN_FINAL_BOSS_ENABLED && PUCCI_FINAL_BOSS_ENABLED
+		if (HUYIN_FINAL_BOSS_ENABLED && PUCCI_FINAL_BOSS_ENABLED && LONGQUANYI_DRAGON_FINAL_BOSS_ENABLED
 				&& !SpectatorMode.active && !PokemonMode.active && !DungeonChessMode.active) {
 			hallsBossThisRun = rollHallsBoss(seed);
 		} else if (HUYIN_FINAL_BOSS_ENABLED && !SpectatorMode.active
@@ -919,7 +922,7 @@ public class Dungeon {
 	public static int rollHallsBoss(long runSeed) {
 		Random.pushGenerator(runSeed ^ 0xD25B05537BC91FADL);
 		try {
-			return Random.Int(3);
+			return Random.Int(4);
 		} finally {
 			Random.popGenerator();
 		}
@@ -938,6 +941,10 @@ public class Dungeon {
 		return PUCCI_FINAL_BOSS_ENABLED && hallsBossThisRun == HALLS_BOSS_PUCCI;
 	}
 
+	public static boolean dragonInHalls() {
+		return LONGQUANYI_DRAGON_FINAL_BOSS_ENABLED && hallsBossThisRun == HALLS_BOSS_DRAGON;
+	}
+
 	public static int hallsBossType() {
 		return hallsBossThisRun;
 	}
@@ -949,13 +956,14 @@ public class Dungeon {
 		return beforeBoss && level instanceof HallsLevel && !DungeonChessMode.active
 				&& !SpectatorMode.active && !PokemonMode.active && !hallsAltarSpent
 				&& !levelHasBeenGenerated(depth + 1, branch)
-				&& HUYIN_FINAL_BOSS_ENABLED && PUCCI_FINAL_BOSS_ENABLED;
+				&& HUYIN_FINAL_BOSS_ENABLED && PUCCI_FINAL_BOSS_ENABLED
+				&& LONGQUANYI_DRAGON_FINAL_BOSS_ENABLED;
 	}
 
 	/** Called only on a confirmed, paid offering. Both alternatives have equal weight. */
 	public static void rerollHallsBoss() {
 		if (!hallsAltarAvailable()) return;
-		setHallsBoss((hallsBossThisRun + 1 + Random.Int(2)) % 3);
+		setHallsBoss((hallsBossThisRun + 1 + Random.Int(3)) % 4);
 		hallsAltarSpent = true;
 	}
 

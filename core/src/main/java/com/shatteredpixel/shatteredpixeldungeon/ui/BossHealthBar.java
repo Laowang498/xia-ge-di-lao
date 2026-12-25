@@ -32,6 +32,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BloodParticle;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.HuYinSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.LongquanyiDragonSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.PucciSprite;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoMob;
 import com.watabou.noosa.BitmapText;
@@ -61,6 +62,7 @@ public class BossHealthBar extends Component {
 
 	private static BossHealthBar instance;
 	private static boolean bleeding;
+	private static float revealProgress = 1f;
 
 	private boolean large;
 
@@ -185,6 +187,7 @@ public class BossHealthBar extends Component {
 		//  重开局后旧局克苏鲁对象仍 isAlive，专属血条 CthulhuBossBar 会残留显示（2026-11-03 手机版 BUG）
 		if (boss != null && (!boss.isAlive() || Dungeon.level == null || !Dungeon.level.mobs.contains(boss))){
 			boss = null;
+			revealProgress = 1f;
 			visible = active = false;
 			if (buffs != null) {
 				BuffIndicator.setBossInstance(null);
@@ -206,7 +209,7 @@ public class BossHealthBar extends Component {
 			int incomingDOT = boss.incomingDOT();
 			int max = boss.HT;
 
-			float healthPercent = health/(float)max;
+			float healthPercent = (health/(float)max) * revealProgress;
 			float shieldPercent = shield/(float)max;
 			float DOTPercent    = incomingDOT/(float)max;
 
@@ -269,6 +272,7 @@ public class BossHealthBar extends Component {
 			return;
 		}
 		BossHealthBar.boss = boss;
+		revealProgress = 1f;
 		//词条挑战·BOSS词条：精英守卫（BOSS 首次上血条 = 战斗开始时生成；幂等，只生成一次）
 		BossAffixFuncs.onBossBattleStart(boss);
 		//神器稀有词条·昆虫标本(75)：BOSS 首次上血条时造成一次最大生命百分比的物理伤害（幂等，标记随 BOSS 入档）
@@ -309,6 +313,7 @@ public class BossHealthBar extends Component {
 		Image sprite = mob.sprite();
 		if (sprite instanceof HuYinSprite) return ((HuYinSprite) sprite).portrait();
 		if (sprite instanceof PucciSprite) return ((PucciSprite) sprite).portrait();
+		if (sprite instanceof LongquanyiDragonSprite) return ((LongquanyiDragonSprite) sprite).portrait();
 		return sprite;
 	}
 
@@ -326,6 +331,14 @@ public class BossHealthBar extends Component {
 
 	public static boolean isBleeding(){
 		return isAssigned() && bleeding;
+	}
+
+	public static void setRevealProgress(float progress){
+		revealProgress = Math.max(0f, Math.min(1f, progress));
+	}
+
+	public static float getRevealProgress(){
+		return revealProgress;
 	}
 
 }

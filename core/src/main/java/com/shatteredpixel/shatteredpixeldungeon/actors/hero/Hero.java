@@ -2859,9 +2859,14 @@ public class Hero extends Char {
 
 			if (action instanceof HeroAction.Recycling) {
 				Level level = Dungeon.level;
+				if (RecyclingStationTile.isCursed(level, dst)) {
+					GLog.n(Messages.get(RecyclingStationTile.class, "cursed_blocked"));
+					return false;
+				}
 				Game.runOnRenderThread(() -> {
 					if (Dungeon.level == level && Dungeon.hero == this && ready && isAlive()
 							&& level.distance(dst, pos) <= 1 && RecyclingStationTile.at(level, dst)
+							&& !RecyclingStationTile.isCursed(level, dst)
 							&& Game.scene() instanceof GameScene && !GameScene.showingWindow()) {
 						GameScene.show(new WndRecycling(this, level, dst));
 					}
@@ -4516,6 +4521,8 @@ public class Hero extends Char {
 			if (Dungeon.level.isInUnopenedLockedRoom(cell)) {
 				GLog.w(recycling ? Messages.get(RecyclingStationTile.class, "locked")
 						: Messages.get(Level.class, "locked_room_alchemy"));
+			} else if (recycling && RecyclingStationTile.isCursed(Dungeon.level, cell)) {
+				GLog.n(Messages.get(RecyclingStationTile.class, "cursed_blocked"));
 			} else {
 				curAction = recycling ? new HeroAction.Recycling(cell) : new HeroAction.Alchemy(cell);
 			}

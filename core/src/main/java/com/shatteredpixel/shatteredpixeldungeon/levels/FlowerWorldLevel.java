@@ -247,7 +247,7 @@ public class FlowerWorldLevel extends CityLevel {
 		return keep;
 	}
 
-	/** 打通普通房间的隔墙（保留外墙与特殊房间范围）。 */
+	/** 打通普通房间的隔墙（保留外墙与特殊房间范围），同时清理无墙浮门并回填被特殊房围死的外圈死角。 */
 	private void openUpLayout() {
 		final int w = width();
 		final int h = height();
@@ -255,10 +255,67 @@ public class FlowerWorldLevel extends CityLevel {
 		for (int cell = 0; cell < length(); cell++) {
 			int x = cell % w, y = cell / w;
 			if (keep[cell] || x == 0 || y == 0 || x == w - 1 || y == h - 1) continue;
-			if (map[cell] == Terrain.WALL || map[cell] == Terrain.WALL_DECO) {
+			int t = map[cell];
+			if (t == Terrain.WALL || t == Terrain.WALL_DECO
+					|| t == Terrain.DOOR || t == Terrain.OPEN_DOOR || t == Terrain.SECRET_DOOR) {
 				map[cell] = Terrain.EMPTY;
 			}
 		}
+
+		// 若两间普通房拆墙后，keep 房外框边缘上仍残留无墙框的孤立门（四面均无墙），一并清成空地
+		for (int cell = 0; cell < length(); cell++) {
+			int x = cell % w, y = cell / w;
+			if (x <= 0 || y <= 0 || x >= w - 1 || y >= h - 1) continue;
+			int t = map[cell];
+			if (t != Terrain.DOOR && t != Terrain.OPEN_DOOR && t != Terrain.SECRET_DOOR) continue;
+			boolean hasWall = isFrameWall(map[cell - 1]) || isFrameWall(map[cell + 1])
+					|| isFrameWall(map[cell - w]) || isFrameWall(map[cell + w]);
+			if (!hasWall) {
+				map[cell] = Terrain.EMPTY;
+			}
+		}
+
+		// 回填被 keep 房间与边界夹死的外圈不可达空地，防止出现成片不可达草地或把 NPC/花朵刷进死角
+		int ent = entrance();
+		if (ent >= 0 && ent < length()) {
+			boolean[] reachable = new boolean[length()];
+			java.util.ArrayDeque<Integer> q = new java.util.ArrayDeque<>();
+			reachable[ent] = true;
+			q.addLast(ent);
+			int[] dx = {-1, 0, 1, -1, 1, -1, 0, 1};
+			int[] dy = {-1, -1, -1, 0, 0, 1, 1, 1};
+			while (!q.isEmpty()) {
+				int cur = q.removeFirst();
+				int cx = cur % w, cy = cur / w;
+				for (int i = 0; i < 8; i++) {
+					int nx = cx + dx[i], ny = cy + dy[i];
+					if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+					int next = nx + ny * w;
+					if (reachable[next]) continue;
+					int nt = map[next];
+					boolean ok = (Terrain.flags[nt] & Terrain.PASSABLE) != 0
+							|| nt == Terrain.CHASM || nt == Terrain.TRAP || nt == Terrain.WELL
+							|| nt == Terrain.DOOR || nt == Terrain.OPEN_DOOR || nt == Terrain.SECRET_DOOR
+							|| nt == Terrain.LOCKED_DOOR || nt == Terrain.CRYSTAL_DOOR || nt == Terrain.HERO_LKD_DR
+							|| nt == Terrain.BARRICADE || nt == Terrain.BOOKSHELF;
+					if (!ok) continue;
+					reachable[next] = true;
+					q.addLast(next);
+				}
+			}
+			for (int cell = 0; cell < length(); cell++) {
+				if (keep[cell] || reachable[cell]) continue;
+				int x = cell % w, y = cell / w;
+				if (x <= 0 || y <= 0 || x >= w - 1 || y >= h - 1) continue;
+				if (map[cell] != Terrain.WALL && map[cell] != Terrain.WALL_DECO) {
+					map[cell] = Terrain.WALL;
+				}
+			}
+		}
+	}
+
+	private static boolean isFrameWall(int t) {
+		return t == Terrain.WALL || t == Terrain.WALL_DECO || t == Terrain.BOOKSHELF;
 	}
 
 	/**

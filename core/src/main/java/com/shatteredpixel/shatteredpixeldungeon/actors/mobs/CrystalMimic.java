@@ -68,16 +68,18 @@ public class CrystalMimic extends Mimic {
 	public String description() {
 		if (alignment == Alignment.NEUTRAL){
 			String desc = null;
-			for (Item i : items){
-				if (i instanceof Artifact){
-					desc = Messages.get(Heap.class, "crystal_chest_desc", Messages.get(Heap.class, "artifact"));
-					break;
-				} else if (i instanceof Ring){
-					desc = Messages.get(Heap.class, "crystal_chest_desc", Messages.get(Heap.class, "ring"));
-					break;
-				} else if (i instanceof Wand){
-					desc = Messages.get(Heap.class, "crystal_chest_desc", Messages.get(Heap.class, "wand"));
-					break;
+			if (items != null) {
+				for (Item i : items){
+					if (i instanceof Artifact){
+						desc = Messages.get(Heap.class, "crystal_chest_desc", Messages.get(Heap.class, "artifact"));
+						break;
+					} else if (i instanceof Ring){
+						desc = Messages.get(Heap.class, "crystal_chest_desc", Messages.get(Heap.class, "ring"));
+						break;
+					} else if (i instanceof Wand){
+						desc = Messages.get(Heap.class, "crystal_chest_desc", Messages.get(Heap.class, "wand"));
+						break;
+					}
 				}
 			}
 			if (desc == null) {

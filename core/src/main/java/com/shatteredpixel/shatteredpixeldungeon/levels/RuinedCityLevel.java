@@ -411,38 +411,27 @@ public class RuinedCityLevel extends PrisonLevel {
 		//     这些数据的数组/键与旧地图尺寸绑定，必须随扩建同步重建（否则保存或运行时会数组越界）。
 		remapGenPhaseContents( oldW, oldH, shift );
 
-		//3) 通道连接点：优先贴边（旧地图最左两列），且必须是「能真正走进主地图」的格：
-		//   ① 收集候选（x 越小越优先；同列内门/房间入口优先，其余可通行格次之）；
-		//   ② 逐个试挖该行并做连通性 BFS，走不通的候选（边界孤立空地、锁死房间）回滚换下一个。
-		//   这样既避免横穿打穿房间的墙，也保证通道所连房间的入口不会被堵死。
+		//3) 通道连接点：优先贴边，且严禁穿入/砸穿任何特殊房、秘密房或上锁房间。
+		//   ① 按 x 从小到大收集属于普通房/连接房且不穿过受保护房间的可通行格（门优先）；
+		//   ② 逐个试挖纯墙走廊并做连通性 BFS，确保既不破墙绕过锁门、又保证通道入口无需钥匙直达主路。
 		ArrayList<Integer> candidates = new ArrayList<>();
-		//1. 最左两列：门（房间入口）优先，其次普通可通行格
 		for (int pass = 0; pass < 2; pass++) {
-			for (int col = 1; col <= 2 && col < oldW - 1; col++) {
+			for (int x = 1; x < oldW - 1; x++) {
 				for (int y = 1; y < oldH - 1; y++) {
-					int cell = col + y * oldW;
+					int cell = x + y * oldW;
 					int tile = oldMap[cell];
 					if ((Terrain.flags[tile] & Terrain.PASSABLE) == 0) continue;
+					if (tile == Terrain.ENTRANCE || tile == Terrain.ENTRANCE_SP
+							|| tile == Terrain.EXIT || tile == Terrain.LOCKED_EXIT || tile == Terrain.UNLOCKED_EXIT) {
+						continue;
+					}
 					boolean door = (tile == Terrain.DOOR || tile == Terrain.OPEN_DOOR);
 					if ((pass == 0) != door) continue;
+					int newX = x + shift;
+					if (isProtectedSiegeRoom( newX, y )) continue;
+					if (!siegeRaySafe( newX, y )) continue;
 					candidates.add( cell );
 				}
-			}
-		}
-		//2. 两列内没有任何可通行格时，退回「全图最左可通行格」（x 由小到大，门优先）
-		if (candidates.isEmpty()) {
-			for (int pass = 0; pass < 2; pass++) {
-				for (int x = 1; x < oldW - 1; x++) {
-					for (int y = 1; y < oldH - 1; y++) {
-						int cell = x + y * oldW;
-						int tile = oldMap[cell];
-						if ((Terrain.flags[tile] & Terrain.PASSABLE) == 0) continue;
-						boolean door = (tile == Terrain.DOOR || tile == Terrain.OPEN_DOOR);
-						if ((pass == 0) != door) continue;
-						candidates.add( cell );
-					}
-				}
-				if (!candidates.isEmpty()) break;
 			}
 		}
 
@@ -452,7 +441,6 @@ public class RuinedCityLevel extends PrisonLevel {
 			int cx = cand % oldW;
 			int candY = cand / oldW;
 			int lastX = cx + shift;
-			//试挖该行：沿途所有不可通行地形一律清成 EMPTY（含雕像/路障/书柜/锁门等）
 			int[] backup = new int[lastX + 1];
 			for (int x = 1; x <= lastX; x++) {
 				int cell = x + candY * width();
@@ -474,32 +462,14 @@ public class RuinedCityLevel extends PrisonLevel {
 			}
 		}
 		if (connectOldCell == -1) {
-			//兜底：改用本层原有上行入口/下行出口所在行的最左可通行格（该行必与主区域连通）
-			int fallbackNew = (entrance() > 0 && entrance() < width() * height()) ? entrance() : exit();
-			if (fallbackNew > 0 && fallbackNew < width() * height()) {
-				int fy = fallbackNew / width();
-				if (fy < oldH) {
-					for (int x = 1; x < oldW - 1; x++) {
-						int cell = x + fy * oldW;
-						if ((Terrain.flags[oldMap[cell]] & Terrain.PASSABLE) != 0) {
-							connectOldCell = cell;
-							connectOldX = x;
-							break;
-						}
-					}
-				}
-			}
-		}
-		if (connectOldCell == -1) {
+			//所有安全射线均失败时跳过本层围攻通道生成，绝不强挖砸穿锁房/特殊房或制造不可达入口
 			return;
 		}
 
 		int cy = connectOldCell / oldW;
 		int connectNewX = connectOldX + shift;
 
-		//4) 从地图最左（x=1）沿该行挖到连接点（穿过原地图左边界墙）。
-		//   一律按「是否可通行」判定：把沿途的雕像/路障/书柜/锁门等实心装饰全部清掉，
-		//   保证通道入口与所连房间的入口不会残留阻挡物；可通行的门保持原样（玩家可直接开门通过）。
+		//4) 从地图最左（x=1）沿该行挖到连接点（已由 siegeRaySafe 校验沿途不触及任何特殊房/秘密房/锁房）。
 		for (int x = 1; x <= connectNewX; x++) {
 			int cell = x + cy * width();
 			if ((Terrain.flags[map[cell]] & Terrain.PASSABLE) == 0) {
@@ -514,6 +484,49 @@ public class RuinedCityLevel extends PrisonLevel {
 				LevelTransition.Type.BRANCH_EXIT,
 				Dungeon.depth, SiegeEventLevel.BRANCH,
 				LevelTransition.Type.BRANCH_ENTRANCE ) );
+	}
+
+	/** 坐标 (x, y)（已平移到新地图）是否落在任意特殊房、秘密房或带锁房间（含外框墙）内。 */
+	private boolean isProtectedSiegeRoom( int x, int y ) {
+		if (rooms != null) {
+			for (Room r : rooms) {
+				if (r == null) continue;
+				if (r instanceof com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.StandardRoom
+						|| r instanceof com.shatteredpixel.shatteredpixeldungeon.levels.rooms.connection.ConnectionRoom) {
+					continue;
+				}
+				if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) {
+					return true;
+				}
+			}
+		}
+		if (lockedRooms != null) {
+			for (Level.LockedRoom lr : lockedRooms) {
+				if (x >= lr.left && x <= lr.right && y >= lr.top && y <= lr.bottom) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/** 检查从左缘 (1, y) 水平挖到 (targetX, y) 的射线是否安全（不触碰受保护房间/特殊地形/实体）。 */
+	private boolean siegeRaySafe( int targetX, int y ) {
+		for (int x = 1; x < targetX; x++) {
+			if (isProtectedSiegeRoom( x, y )) return false;
+			int cell = x + y * width();
+			int t = map[cell];
+			if (t == Terrain.LOCKED_DOOR || t == Terrain.CRYSTAL_DOOR || t == Terrain.HERO_LKD_DR
+					|| t == Terrain.SECRET_DOOR || t == Terrain.BARRICADE || t == Terrain.BOOKSHELF
+					|| t == Terrain.ENTRANCE || t == Terrain.ENTRANCE_SP
+					|| t == Terrain.EXIT || t == Terrain.LOCKED_EXIT || t == Terrain.UNLOCKED_EXIT
+					|| t == Terrain.WELL || t == Terrain.EMPTY_WELL || t == Terrain.ALCHEMY
+					|| t == Terrain.PEDESTAL || t == Terrain.STATUE || t == Terrain.STATUE_SP) {
+				return false;
+			}
+			if (heaps.get( cell ) != null || findMob( cell ) != null) return false;
+		}
+		return true;
 	}
 
 	/**

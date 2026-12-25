@@ -23,6 +23,7 @@ package com.shatteredpixel.shatteredpixeldungeon.tiles;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Hell18Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.LastShopLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.RuinedCityLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
@@ -74,6 +75,12 @@ public class TerrainFeaturesTilemap extends DungeonTilemap {
 
 		if (plants.get(pos) != null){
 			return plants.get(pos).image + 7*16;
+		}
+
+		// 地狱十八层由 tiles_hell_18.png 独立绘制判官碑、骸骨堆、业火油锅鼎、彼岸花等装饰，
+		// 跳过全局 terrain_features.png 的恶魔大厅覆盖层，避免旧骷髅柱/棕石柱/蘑菇盖住新装饰。
+		if (Dungeon.level instanceof Hell18Level) {
+			return -1;
 		}
 
 		int stage = (Dungeon.depth-1)/5;

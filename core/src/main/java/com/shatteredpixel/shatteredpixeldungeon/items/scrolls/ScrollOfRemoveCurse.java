@@ -214,6 +214,11 @@ public class ScrollOfRemoveCurse extends InventoryScroll {
 	}
 	
 	@Override
+	protected boolean canCleanseRecyclingStation() {
+		return true;
+	}
+
+	@Override
 	public int value() {
 		return isKnown() ? 30 * quantity : super.value();
 	}

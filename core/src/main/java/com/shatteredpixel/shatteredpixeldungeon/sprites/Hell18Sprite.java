@@ -99,9 +99,13 @@ public abstract class Hell18Sprite extends MobSprite {
         }
 
         @Override public void link(Char owner) {
+            // Shop/bench chess entries are ChessUnitMob instances, while the
+            // combat conversion uses the real Reaper class.  The shared sprite
+            // must never cast the generic entry during scene rebuilds.
+            boolean secondPhase = owner instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Reaper
+                    && ((com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Reaper) owner).secondPhase();
             super.link(owner);
-            if (owner instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Reaper
-                    && ((com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Reaper) owner).secondPhase()) {
+            if (secondPhase) {
                 turnRed();
             }
         }

@@ -52,7 +52,8 @@ function text(event) {
 }
 
 function idOf(v) {
-  const s = (v || '').trim();
+  if (typeof v !== 'string') return null;
+  const s = v.trim();
   if (!s || s.length > 128) return null;
   return encodeURIComponent(s);
 }
@@ -790,6 +791,7 @@ exports.handler = async (event, context) => {
   if (Buffer.isBuffer(event)) {
     try { event = JSON.parse(event.toString('utf8')); } catch (e) { event = {}; }
   }
+  if (!event || typeof event !== 'object') event = {};
 
   // 兼容 API 网关（httpMethod/queryStringParameters）与 FC 3.0 HTTP 触发器（requestContext.http / queryParameters）
   const http = (event.requestContext && event.requestContext.http) || {};
@@ -1023,7 +1025,8 @@ exports.handler = async (event, context) => {
         const mismatchBody = registered
           ? 'NAME_MISMATCH\t' + registered + '\t' + renameTime(p)
           : 'NEED_NAME';
-        if (q.name && q.name.trim() && q.name.trim() !== registered) return resp(409, mismatchBody);
+        const qName = typeof q.name === 'string' ? q.name.trim() : '';
+        if (qName && qName !== registered) return resp(409, mismatchBody);
 
         const body = text(event);
         if (body.length < 16 || body.length > 4 * 1024 * 1024) return resp(400, 'BAD_BODY');
@@ -1039,7 +1042,7 @@ exports.handler = async (event, context) => {
           return resp(400, 'OWNER_MISMATCH');
         }
         if ((snap.name || '') !== registered) {
-          return resp(409, (q.name && q.name.trim() === registered) ? 'NAME_MISMATCH' : mismatchBody);
+          return resp(409, (qName === registered) ? 'NAME_MISMATCH' : mismatchBody);
         }
         const meta = {
           name: registered,

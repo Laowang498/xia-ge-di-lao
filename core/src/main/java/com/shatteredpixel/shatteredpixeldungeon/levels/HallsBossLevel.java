@@ -37,6 +37,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ElfArcher;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ElfLeader;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.HuYin;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LongquanyiDragon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LongquanyiDragonEgg;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ObsidianPillar;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Pucci;
@@ -110,6 +112,8 @@ public class HallsBossLevel extends Level {
 	private boolean[] pillarLit = new boolean[4];
 	private int huYinGuardianId = -1;
 	private int pucciGuardianId = -1;
+	private int dragonGuardianId = -1;
+	private boolean dragonTriggeredByEgg = false;
 	private boolean starryArena = false;
 	private transient PucciStarryArena starryVisual;
 
@@ -117,6 +121,7 @@ public class HallsBossLevel extends Level {
 	private static final String PILLAR_LIT   = "pillar_lit";
 	private static final String HU_YIN_GUARDIAN = "hu_yin_guardian";
 	private static final String PUCCI_GUARDIAN  = "pucci_guardian";
+	private static final String DRAGON_GUARDIAN = "dragon_guardian";
 	private static final String STARRY_ARENA    = "starry_arena";
 
 	/** 血字出现前等待 BOSS SLAIN 横幅播完（0.3+5+0.3=5.6s，留一点余量）。 */
@@ -282,6 +287,61 @@ public class HallsBossLevel extends Level {
 
 	@Override
 	protected void createMobs() {
+		if (!isDragonStage5Context()) return;
+		ArrayList<Integer> cells = dragonEggCells();
+		for (int cell : cells) {
+			LongquanyiDragonEgg egg = new LongquanyiDragonEgg();
+			egg.pos = cell;
+			mobs.add(egg);
+		}
+	}
+
+	private boolean isDragonStage5Context() {
+		boolean main = Dungeon.depth == 25 && Dungeon.branch == 0;
+		boolean trial = TrialMode.active && Dungeon.branch == TrialMode.TRIAL_BRANCH && Dungeon.depth == 15;
+		return (main || trial) && Dungeon.dragonInHalls();
+	}
+
+	/** Picks four separated 2×2-safe cells near the visual corners. */
+	private ArrayList<Integer> dragonEggCells() {
+		ArrayList<Integer> result = new ArrayList<>();
+		int[][] corners = {{1, 1}, {WIDTH - 3, 1}, {1, HEIGHT - 3}, {WIDTH - 3, HEIGHT - 3}};
+		for (int[] corner : corners) {
+			int best = -1;
+			int bestDistance = Integer.MAX_VALUE;
+			for (int y = 1; y < HEIGHT - 2; y++) {
+				for (int x = 1; x < WIDTH - 2; x++) {
+					int cell = x + y * width();
+					if (!passable[cell] || !openSpace[cell] || result.contains(cell)) continue;
+					boolean separated = true;
+					for (int old : result) if (distance(cell, old) < 5) separated = false;
+					if (!separated) continue;
+					int d = Math.abs(x - corner[0]) + Math.abs(y - corner[1]);
+					if (d < bestDistance) {
+						bestDistance = d;
+						best = cell;
+					}
+				}
+			}
+			if (best >= 0) result.add(best);
+		}
+		// Rare layouts can have fewer than four open 2×2 areas. Fill from any legal cell so the
+		// encounter still has four hatch sources instead of failing level generation.
+		for (int cell = 0; result.size() < 4 && cell < length(); cell++) {
+			if (passable[cell] && Actor.findChar(cell) == null && !result.contains(cell)) result.add(cell);
+		}
+		return result;
+	}
+
+	/** Used by dragon eggs to trigger the encounter with egg-priority intro rows. */
+	public void sealFromEgg() {
+		dragonTriggeredByEgg = true;
+		seal();
+	}
+
+	/** Used by dragon eggs to distinguish the sealed pre-battle map from the active encounter. */
+	public boolean isBossBattleStarted() {
+		return locked;
 	}
 
 	@Override
@@ -309,7 +369,8 @@ public class HallsBossLevel extends Level {
 				@Override public void run() { spawnPillars(false); }
 			}, 0.3f);
 		} else if (!TrialMode.active && finaleStage == 0 && map[exit()] == Terrain.EXIT
-				&& findYog() == null && findHuYinGuardian() == null && findPucciGuardian() == null) {
+				&& findYog() == null && findHuYinGuardian() == null && findPucciGuardian() == null
+				&& findDragonGuardian() == null) {
 			//旧档兼容：古神已死但存档没有新字段 → 不重播血字，直接进入可交互阶段
 			finaleStage = 3;
 			schedule(new Runnable() {
@@ -603,6 +664,14 @@ public class HallsBossLevel extends Level {
 		return null;
 	}
 
+	private LongquanyiDragon findDragonGuardian() {
+		if (dragonGuardianId == -1) return null;
+		for (Mob mob : mobs) {
+			if (mob instanceof LongquanyiDragon && mob.id() == dragonGuardianId) return (LongquanyiDragon) mob;
+		}
+		return null;
+	}
+
 	/** 把占格单位推到最近的安全格；avoidCollapse=true 时不推进坍塌区。 */
 	private void pushOut(Char ch, int from, boolean avoidCollapse) {
 		int safe = findSafeCell(from, avoidCollapse);
@@ -661,6 +730,7 @@ public class HallsBossLevel extends Level {
 		bundle.put(PILLAR_LIT, pillarLit);
 		bundle.put(HU_YIN_GUARDIAN, huYinGuardianId);
 		bundle.put(PUCCI_GUARDIAN, pucciGuardianId);
+		bundle.put(DRAGON_GUARDIAN, dragonGuardianId);
 		bundle.put(STARRY_ARENA, starryArena);
 	}
 
@@ -728,8 +798,21 @@ public class HallsBossLevel extends Level {
 			boss = new Pucci();
 		} else if ((main || trial) && Dungeon.huYinInHalls()) {
 			boss = new HuYin();
+		} else if ((main || trial) && Dungeon.dragonInHalls()) {
+			boss = new LongquanyiDragon();
 		} else {
 			boss = new YogDzewa();
+		}
+		if (boss instanceof LongquanyiDragon) {
+			int eggs = 0;
+			for (Mob mob : mobs) if (mob instanceof LongquanyiDragonEgg && mob.isAlive()) eggs++;
+			if (eggs == 0) {
+				for (int cell : dragonEggCells()) {
+					LongquanyiDragonEgg egg = new LongquanyiDragonEgg();
+					egg.pos = cell;
+					mobs.add(egg);
+				}
+			}
 		}
 		boss.pos = exit() + width*3;
 
@@ -762,6 +845,14 @@ public class HallsBossLevel extends Level {
 		} else if (boss instanceof Pucci) {
 			pucciGuardianId = boss.id();
 			((Pucci) boss).startHallsEncounter(Dungeon.hero);
+			com.shatteredpixel.shatteredpixeldungeon.ui.BossIntro.begin(boss);
+			BossHealthBar.assignBoss(boss);
+			Game.runOnRenderThread(() -> {
+				if (Dungeon.level == this && locked) playLevelMusic();
+			});
+		} else if (boss instanceof LongquanyiDragon) {
+			dragonGuardianId = boss.id();
+			((LongquanyiDragon) boss).startHallsEncounter(Dungeon.hero, dragonTriggeredByEgg);
 			com.shatteredpixel.shatteredpixeldungeon.ui.BossIntro.begin(boss);
 			BossHealthBar.assignBoss(boss);
 			Game.runOnRenderThread(() -> {
@@ -853,6 +944,32 @@ public class HallsBossLevel extends Level {
 		}
 	}
 
+	public void finishDragonFight(LongquanyiDragon guardian, Object cause) {
+		if (Dungeon.level != this || !locked || dragonGuardianId != guardian.id()
+				|| mobs.contains(guardian)) return;
+		dragonGuardianId = -1;
+		try {
+			boolean wasSkipping = Bestiary.skipCountingEncounters;
+			Bestiary.skipCountingEncounters = true;
+			try {
+				for (Mob mob : mobs.toArray(new Mob[0])) {
+					if (mob.isAlive() && mob.alignment == Char.Alignment.ENEMY) mob.die(cause);
+				}
+			} finally {
+				Bestiary.skipCountingEncounters = wasSkipping;
+			}
+			if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES) && Statistics.spawnersAlive == 4) {
+				Badges.validateBossChallengeCompleted();
+			} else {
+				Statistics.qualifiedForBossChallengeBadge = false;
+			}
+			Statistics.bossScores[4] += 5000 + 1250 * Statistics.spawnersAlive;
+			GameScene.bossSlain();
+		} finally {
+			unseal();
+		}
+	}
+
 	@Override
 	public void unseal() {
 		super.unseal();
@@ -901,6 +1018,7 @@ public class HallsBossLevel extends Level {
 		super.restoreFromBundle(bundle);
 		huYinGuardianId = bundle.contains(HU_YIN_GUARDIAN) ? bundle.getInt(HU_YIN_GUARDIAN) : -1;
 		pucciGuardianId = bundle.contains(PUCCI_GUARDIAN) ? bundle.getInt(PUCCI_GUARDIAN) : -1;
+		dragonGuardianId = bundle.contains(DRAGON_GUARDIAN) ? bundle.getInt(DRAGON_GUARDIAN) : -1;
 		starryArena = bundle.getBoolean(STARRY_ARENA);
 		HuYin guardian = findHuYinGuardian();
 		if (locked && guardian != null) {
@@ -912,6 +1030,10 @@ public class HallsBossLevel extends Level {
 			pucci.linkPriest(this);
 			BossHealthBar.assignBoss(pucci);
 			BossHealthBar.bleed(pucci.isPhase2());
+		}
+		LongquanyiDragon dragon = findDragonGuardian();
+		if (locked && dragon != null) {
+			BossHealthBar.assignBoss(dragon);
 		}
 
 		if (bundle.contains(FINALE_STAGE)) {

@@ -200,6 +200,12 @@ public class ScrollOfUpgrade extends InventoryScroll {
 	}
 	
 	@Override
+	protected boolean canCleanseRecyclingStation() {
+		return Dungeon.hasLegendTalent(
+				com.shatteredpixel.shatteredpixeldungeon.actors.legend.LegendTalent.ALL_PURPOSE_SCROLL);
+	}
+
+	@Override
 	public int value() {
 		return isKnown() ? 50 * quantity : super.value();
 	}

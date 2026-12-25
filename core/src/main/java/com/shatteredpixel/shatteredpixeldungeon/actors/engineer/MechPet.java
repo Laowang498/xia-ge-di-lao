@@ -549,7 +549,7 @@ public class MechPet extends DirectableAlly {
 
 		//机体强化 +3：延迟 1 回合爆炸（自身 30% 最大生命，1 格物理）
 		if (armorLevel() >= 3) {
-			Actor.add(new MechExplosion(diedPos, Math.max(1, Math.round(HT * 0.3f)), this));
+			Actor.addDelayed(new MechExplosion(diedPos, Math.max(1, Math.round(HT * 0.3f)), this), 1f);
 		}
 		//超级进化 +2：原地留下残骸，可用 3 个维修套件复活
 		if (evolveTalent() >= 2) {
@@ -633,6 +633,7 @@ public class MechPet extends DirectableAlly {
 					ch.damage(damage, source != null ? source : Dungeon.hero);
 				}
 			}
+			Actor.remove(this);
 			return true;
 		}
 	}

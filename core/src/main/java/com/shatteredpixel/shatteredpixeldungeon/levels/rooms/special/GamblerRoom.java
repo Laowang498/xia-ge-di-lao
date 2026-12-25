@@ -90,6 +90,28 @@ public class GamblerRoom extends SpecialRoom {
 	}
 
 	@Override
+	public boolean canPlaceItem(Point p, Level l) {
+		// 禁止把常规物品/钥匙投放到隔断墙及右侧决斗场内（玩家无法步入）
+		return super.canPlaceItem(p, l) && p.x < left + 5;
+	}
+
+	@Override
+	public boolean canPlaceCharacter(Point p, Level l) {
+		return super.canPlaceCharacter(p, l) && p.x < left + 5;
+	}
+
+	/** 该格是否位于赌徒房隔断墙及右侧不可步入决斗场内（防止随机全局掉物/实体落入死区）。 */
+	public static boolean isInDuelArena(Level level, int cell) {
+		if (!(level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel)) return false;
+		if (cell < 0 || cell >= level.length()) return false;
+		com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Room room =
+				((com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel) level).room(cell);
+		if (!(room instanceof GamblerRoom)) return false;
+		int x = cell % level.width();
+		return x >= room.left + 5;
+	}
+
+	@Override
 	public void paint( Level level ) {
 
 		Painter.fill( level, this, Terrain.WALL );

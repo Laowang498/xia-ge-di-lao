@@ -23,6 +23,7 @@ package com.shatteredpixel.shatteredpixeldungeon.tiles;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Hell18Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 
 import java.util.HashSet;
@@ -43,6 +44,11 @@ public class RaisedTerrainTilemap extends DungeonTilemap {
 		if (flat) return -1;
 
 		if (skipCells.contains(pos)){
+			return -1;
+		}
+
+		// 地狱十八层高草已由 tiles_hell_18.png 彼岸花完整绘制，跳过恶魔大厅蘑菇覆盖层。
+		if (Dungeon.level instanceof Hell18Level) {
 			return -1;
 		}
 

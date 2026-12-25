@@ -190,10 +190,10 @@ public class WarWorldLevel extends CityLevel {
 			if (r == roomEntrance || r == roomExit) {
 				continue;
 			}
-			for (int y = r.top; y <= r.bottom; y++) {
-				for (int x = r.left; x <= r.right; x++) {
+			for (int y = r.top + 1; y < r.bottom; y++) {
+				for (int x = r.left + 1; x < r.right; x++) {
 					int cell = x + y * width();
-					if (!isNormalFloor(cell)) {
+					if (!validWarSideEntranceCell(cell)) {
 						continue;
 					}
 					if (distance(cell, exit) < 6) {
@@ -214,14 +214,23 @@ public class WarWorldLevel extends CityLevel {
 			return Random.element(fallback);
 		}
 
-		//最后兜底：全图任意普通地面，只要远离入口与原出口
+		//最后兜底：全图任意非锁房普通地面，只要远离入口与原出口
 		ArrayList<Integer> any = new ArrayList<>();
 		for (int i = 0; i < length(); i++) {
-			if (isNormalFloor(i) && distance(i, entrance) >= 6 && distance(i, exit) >= 6) {
+			if (validWarSideEntranceCell(i) && distance(i, entrance) >= 6 && distance(i, exit) >= 6) {
 				any.add(i);
 			}
 		}
 		return any.isEmpty() ? -1 : Random.element(any);
+	}
+
+	private boolean validWarSideEntranceCell(int cell) {
+		if (!isNormalFloor(cell)) return false;
+		if (isInUnopenedLockedRoom(cell)) return false;
+		if (heaps.get(cell) != null || traps.get(cell) != null || plants.get(cell) != null || findMob(cell) != null) {
+			return false;
+		}
+		return true;
 	}
 
 	/**

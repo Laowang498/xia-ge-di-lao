@@ -2,6 +2,7 @@ package com.shatteredpixel.shatteredpixeldungeon;
 
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Bat;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Bear;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Eye;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DeathKnight;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Cerberus;
@@ -19,6 +20,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DeathCaveMagicBot;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DeathCaveRocketBot;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DeathCaveStoneBreaker;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DwarfMagister;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DarkFlyerBot;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DarkWarArmor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DarkShieldArmor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Elemental;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.EvilArcher;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.EvilDwarfWarrior;
@@ -224,6 +228,11 @@ public final class ChessUnitInfo {
                 break;
             case ChessUnit.KIND_BEAR:
                 abilities.add(new Skill("首击麻痹", false, skillDesc(unit).replace("_", ""), "每个目标每波一次"));
+                abilities.add(new Skill("咆哮", true, "自身与 3 格内友军获得移速 +"
+                        + (unit.star >= 3 ? 50 : unit.star == 2 ? 25 : 10) + "%、伤害 +"
+                        + (unit.star >= 3 ? 20 : unit.star == 2 ? 10 : 5) + "%，持续 6 回合。3 格内生命低于 25% 的敌方非首领棋子会被压制。",
+                        cooldown(unit, Bear.CHESS_ROAR_CD, fighting && mob instanceof Bear
+                                ? ((Bear) mob).chessRoarCooldownRemaining() : -1)));
                 break;
             case ChessUnit.KIND_GNOLL_EXILE:
                 abilities.add(new Skill("突刺", true, "向前突进至多 6 格，路径上的敌人受到 "
@@ -467,6 +476,24 @@ public final class ChessUnitInfo {
                                 ? " · 剩余 " + ((Elemental) mob).chessRangedCooldownRemaining() + " 回合" : "")));
                 break;
             }
+            case 35:
+                abilities.add(new Skill("混沌投射", true, "远程攻击与近战命中均附带随机诅咒法术效果。",
+                        "冷却 " + range(ChessKit.repeatCooldown(unit, 3), ChessKit.repeatCooldown(unit, 5)) + " 回合"));
+                break;
+            case 38:
+                abilities.add(new Skill("集群导弹", true, "下一次远程攻击发射主弹与左右侧弹，共 3 枚；主弹造成完整伤害并灼烧 5 回合，侧弹造成 50% 伤害并灼烧 2 回合。",
+                        cooldown(unit, DarkFlyerBot.MISSILE_COOLDOWN, -1)));
+                abilities.add(new Skill("能量吸取", false, "交战第 2 个行动回合吸取目标能量，施加 3 回合虚弱并永久获得攻击与命中加成；脱战 2 回合清除。", "每场交战一次"));
+                break;
+            case 39:
+                abilities.add(new Skill("黑暗降临", true, "3 格内且在视野中的敌人失明并虚弱 2 回合。",
+                        cooldown(unit, DarkWarArmor.DARK_COOLDOWN, -1)));
+                abilities.add(new Skill("暗影跃击", false, "在目标未看见自身时标记 3 格内敌人，下一回合扩展为 3×3 并跃击，造成 40 点物理伤害。", "每场战斗一次"));
+                break;
+            case 40:
+                abilities.add(new Skill("铜墙铁壁", true, "自身获得 100 护盾与 50% 减伤，持续 6 回合；3 格内最近友军获得 50 护盾与 25% 减伤。护盾破碎后可反击一次。",
+                        cooldown(unit, DarkShieldArmor.IRON_WALL_COOLDOWN, -1)));
+                break;
             case ChessUnit.KIND_ZOMBIE: {
                 String dur = unit.star >= 3 ? "直到回合结束" : (unit.star == 2 ? "9 回合" : "6 回合");
                 abilities.add(new Skill("腐化", false, "击杀非最后一个敌人时将其腐化变为友军（保留 50% 血量，禁止腐化首领），跟随战斗持续 " + dur + "。", "击杀触发"));
@@ -788,7 +815,7 @@ public final class ChessUnitInfo {
         switch (kind) {
             case ChessUnit.KIND_SNAKE_KING: return "蛇王：受击召唤毒蛇，远程毒液可叠加。";
             case ChessUnit.KIND_GOBLIN_ELITE: return "哥布林精英：持盾近战，盾牌可完全格挡近战。";
-            case ChessUnit.KIND_BEAR: return "小熊：首次攻击每个敌人时将其麻痹。";
+            case ChessUnit.KIND_BEAR: return "小熊：首次攻击每个敌人时将其麻痹，且会周期性咆哮强化 3 格内友军。";
             case ChessUnit.KIND_GNOLL_EXILE: return "豺狼流寇：战斗一段时间后发动直线突刺。";
             case ChessUnit.KIND_SNIPER_GUARD: return "狙击守卫：锁定最远目标进行狙击。";
             case ChessUnit.KIND_HEAVY_ZOMBIE: return "重装僵尸：开局获得两件临时装备。";
@@ -805,7 +832,7 @@ public final class ChessUnitInfo {
             case ChessUnit.KIND_WITCH: return "女巫：投掷毒药或引爆已有中毒。";
             case ChessUnit.KIND_BRUTE: return "豺狼暴徒：发动愤怒大幅提升攻速。";
             case ChessUnit.KIND_FULL_ARMOR_BRUTE: return "全甲暴徒：重甲坦克，可发动防御增幅。";
-            case ChessUnit.KIND_BAT: return "吸血蝙蝠：每局随机掌握音速或虹吸。";
+            case ChessUnit.KIND_BAT: return "吸血蝙蝠：攻击自带 10%/15%/25% 吸血，每局随机掌握音速或虹吸。";
             case ChessUnit.KIND_ZOMBIE: return "僵尸：击杀敌人时将其腐化为限时友军。";
             case ChessUnit.KIND_HARD_SPIKE_ZOMBIE: return "硬甲尖刺僵尸：站桩提升防御并反弹近战伤害。";
             case ChessUnit.KIND_BASIC_BOT: return "基础矿洞机器人：半血获得护盾与真实伤害。";
@@ -819,6 +846,10 @@ public final class ChessUnitInfo {
             case 20: return "火焰元素：远程与近战均可引燃敌人。";
             case 33: return "冰霜元素：远程与近战均可冻结敌人。";
             case 34: return "电光元素：远程致盲、近战触发连锁闪电。";
+            case 35: return "混沌元素：攻击附带随机诅咒法术效果。";
+            case 38: return "黑暗飞行机器人：第 2 个行动回合吸取能量，冷却后发射集群导弹。";
+            case 39: return "黑暗战甲：暗影跃击标记盲区目标，并周期施放黑暗降临。";
+            case 40: return "黑暗盾甲：周期展开铜墙铁壁，为自身与最近友军提供护盾和减伤。";
             case ChessUnit.KIND_STATUE: return "活化石像：全局稀有战士，属性随当前阶段提升。开战转化护盾成长生命与攻击。";
             case ChessUnit.KIND_BIG_MOUTH_PLANT: return "大嘴食人花：全局稀有战士，属性随当前阶段提升。攻击概率直接吞噬非首领非大体型敌人。";
             case ChessUnit.KIND_PIRANHA_PLANT: return "食人花：全局战士，属性随当前阶段提升。攻击低血量敌人概率将其吞噬回血。";
@@ -868,7 +899,7 @@ public final class ChessUnitInfo {
             case ChessUnit.KIND_SCORPIO: return "毒刺致残";
             case ChessUnit.KIND_SNAKE_KING: return "毒液与召唤";
             case ChessUnit.KIND_GOBLIN_ELITE: return "盾牌格挡";
-            case ChessUnit.KIND_BEAR: return "首击麻痹";
+            case ChessUnit.KIND_BEAR: return "咆哮 / 首击麻痹";
             case ChessUnit.KIND_GNOLL_EXILE: return "突刺";
             case ChessUnit.KIND_SNIPER_GUARD: return "最远狙击";
             case ChessUnit.KIND_HEAVY_ZOMBIE: return "临时装备";
@@ -899,6 +930,10 @@ public final class ChessUnitInfo {
             case 20: return "火焰喷射";
             case 33: return "寒冰射线";
             case 34: return "闪光与闪电";
+            case 35: return "混沌投射";
+            case 38: return "集群导弹";
+            case 39: return "黑暗降临";
+            case 40: return "铜墙铁壁";
             case ChessUnit.KIND_STATUE: return "石化蓄能";
             case ChessUnit.KIND_BIG_MOUTH_PLANT: return "巨口吞噬";
             case ChessUnit.KIND_PIRANHA_PLANT: return "低血吞噬";
@@ -942,7 +977,10 @@ public final class ChessUnitInfo {
             case ChessUnit.KIND_GOBLIN_ELITE:
                 return "盾牌 _" + (25 + 12 * Math.max(0, unit.star - 1)) + "_ 点；近战全额格挡，远程减免 50%。";
             case ChessUnit.KIND_BEAR:
-                return "对每个敌人首次攻击麻痹 _1_ 回合；_3_ 星该次必定暴击。";
+                return "首次攻击每个敌人麻痹 _1_ 回合；_3_ 星该次必定暴击。咆哮使自身与 3 格内友军移速 +_"
+                        + (unit.star >= 3 ? 50 : unit.star == 2 ? 25 : 10) + "%_、伤害 +_"
+                        + (unit.star >= 3 ? 20 : unit.star == 2 ? 10 : 5) + "%_，持续 _6_ 回合，冷却 _"
+                        + Bear.CHESS_ROAR_CD + "_ 回合。";
             case ChessUnit.KIND_GNOLL_EXILE:
                 return "突刺伤害 " + atk + "，冷却 _4/10_ 回合；每星级 +_5_ 命中 +_3_ 闪避。";
             case ChessUnit.KIND_SNIPER_GUARD:
@@ -1029,12 +1067,13 @@ public final class ChessUnitInfo {
                 return "防御增幅：防御 +_" + def + "_ 持续 _5_ 回合，冷却 _9_ 回合。";
             }
             case ChessUnit.KIND_BAT:
+                int lifesteal = unit.star >= 3 ? 25 : unit.star == 2 ? 15 : 10;
                 if (unit.skillChoice == 1) {
                     int pct = unit.star >= 3 ? 300 : unit.star == 2 ? 150 : 100;
-                    return "虹吸：下次攻击治疗实际伤害 _" + pct + "%_ 的生命，冷却 _6/8_ 回合。";
+                    return "常驻吸血 _" + lifesteal + "%_；虹吸：下次攻击额外治疗实际伤害 _" + pct + "%_ 的生命，冷却 _6/8_ 回合。";
                 } else {
                     int move = unit.star >= 3 ? 300 : unit.star == 2 ? 100 : 50;
-                    return "音速：+_100%_ 攻速、+_" + move + "%_ 移速持续 _3_ 回合，冷却 _5/15_ 回合。";
+                    return "常驻吸血 _" + lifesteal + "%_；音速：+_100%_ 攻速、+_" + move + "%_ 移速持续 _3_ 回合，冷却 _5/15_ 回合。";
                 }
             case ChessUnit.KIND_ZOMBIE:
                 return "腐化：击杀非最后敌人时将其变为友军（50% 血），持续 _"
@@ -1094,6 +1133,16 @@ public final class ChessUnitInfo {
             case 34:
                 return "远程致盲 _" + (unit.star >= 3 ? 8 : unit.star == 2 ? 5 : 3) + "_ 回合；近战闪电链 _"
                         + (unit.star >= 3 ? 70 : unit.star == 2 ? 50 : 35) + "%_ 伤害。";
+            case 35:
+                return "远程与近战命中附带随机诅咒法术效果；攻击间隔 _3~5_ 回合。";
+            case 38:
+                return "集群导弹冷却 _" + DarkFlyerBot.MISSILE_COOLDOWN + "_ 回合，主弹满伤并灼烧 _5_ 回合，侧弹 50% 伤害并灼烧 _2_ 回合；交战第 2 回合吸取能量。";
+            case 39:
+                return "黑暗降临使 3 格内视野敌人失明、虚弱各 _2_ 回合，冷却 _" + DarkWarArmor.DARK_COOLDOWN
+                        + "_ 回合；暗影跃击标记盲区目标并造成 _40_ 点物理伤害。";
+            case 40:
+                return "铜墙铁壁使自身获得 _100_ 护盾与 50% 减伤，最近 3 格友军获得 _50_ 护盾与 25% 减伤，持续 _6_ 回合，冷却 _"
+                        + DarkShieldArmor.IRON_WALL_COOLDOWN + "_ 回合；护盾破碎可反击一次。";
             case ChessUnit.KIND_STATUE:
                 return "开战获最大生命护盾且免疫控制，每回合转 _5_ 护盾为 _+5_ 生命与 _+1_ 最大攻击。";
             case ChessUnit.KIND_BIG_MOUTH_PLANT:

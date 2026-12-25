@@ -433,6 +433,7 @@ public class Bundle {
 	}
 
 	public void put( String key, int[] array ) {
+		if (array == null) return;
 		try {
 			JSONArray jsonArray = new JSONArray();
 			for (int i=0; i < array.length; i++) {
@@ -445,6 +446,7 @@ public class Bundle {
 	}
 
 	public void put( String key, long[] array ) {
+		if (array == null) return;
 		try {
 			JSONArray jsonArray = new JSONArray();
 			for (int i=0; i < array.length; i++) {
@@ -457,6 +459,7 @@ public class Bundle {
 	}
 
 	public void put( String key, float[] array ) {
+		if (array == null) return;
 		try {
 			JSONArray jsonArray = new JSONArray();
 			for (int i=0; i < array.length; i++) {
@@ -469,6 +472,7 @@ public class Bundle {
 	}
 
 	public void put( String key, boolean[] array ) {
+		if (array == null) return;
 		try {
 			JSONArray jsonArray = new JSONArray();
 			for (int i=0; i < array.length; i++) {
@@ -482,6 +486,7 @@ public class Bundle {
 
 	@SuppressWarnings({"rawtypes"})
 	public void put( String key, String[] array ) {
+		if (array == null) return;
 		try {
 			JSONArray jsonArray = new JSONArray();
 			for (int i=0; i < array.length; i++) {
@@ -494,6 +499,7 @@ public class Bundle {
 	}
 
 	public void put( String key, Class[] array ){
+		if (array == null) return;
 		try {
 			JSONArray jsonArray = new JSONArray();
 			for (int i=0; i < array.length; i++) {

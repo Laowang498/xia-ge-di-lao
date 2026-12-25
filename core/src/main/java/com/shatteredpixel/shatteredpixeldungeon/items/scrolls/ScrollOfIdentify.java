@@ -111,6 +111,12 @@ public class ScrollOfIdentify extends InventoryScroll {
 	}
 	
 	@Override
+	protected boolean canCleanseRecyclingStation() {
+		return com.shatteredpixel.shatteredpixeldungeon.Dungeon.hasLegendTalent(
+				com.shatteredpixel.shatteredpixeldungeon.actors.legend.LegendTalent.ALL_PURPOSE_SCROLL);
+	}
+
+	@Override
 	public int value() {
 		return isKnown() ? 30 * quantity : super.value();
 	}

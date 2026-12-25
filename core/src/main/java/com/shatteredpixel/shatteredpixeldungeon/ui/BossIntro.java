@@ -22,7 +22,8 @@ public final class BossIntro {
 		YOG("yog", 0xd5688d), HUYIN("huyin", 0xf4658a), PUCCI("pucci", 0x9b66f5), CTHULHU("cthulhu", 0x66c9af),
 		BIGFOOT("bigfoot", 0xa9e7fd), CRYSTAL_SPIRE("crystal_spire", 0x81bbed), GNOLL_GEOMANCER("geomancer", 0xcb956d),
 		FUNGAL_CORE("fungal_core", 0xbbae77), QUEST_SPIRE("quest_spire", 0x7799df), CRYSTAL_VANGUARD("crystal_vanguard", 0x95bcdc),
-		VAULT_ELEMENTAL("vault_elemental", 0xc19ef1), UNDEAD_QUEEN("undead_queen", 0xb78fe4), VAULT_GUARD("vault_guard", 0xddaa7d);
+		VAULT_ELEMENTAL("vault_elemental", 0xc19ef1), UNDEAD_QUEEN("undead_queen", 0xb78fe4), VAULT_GUARD("vault_guard", 0xddaa7d),
+		DRAGON("dragon", 0xe48a3a);
 
 		public final String key;
 		public final int color;
@@ -53,6 +54,7 @@ public final class BossIntro {
 				case "YogDzewa": return YOG;
 				case "HuYin": return HUYIN;
 				case "Pucci": return PUCCI;
+				case "LongquanyiDragon": return DRAGON;
 				case "Cthulhu": return CTHULHU;
 				case "SnowMountainBigfoot": return BIGFOOT;
 				case "CrystalSpire": return CRYSTAL_SPIRE;

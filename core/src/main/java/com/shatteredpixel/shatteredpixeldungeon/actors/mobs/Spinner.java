@@ -181,7 +181,8 @@ public class Spinner extends Mob {
 		//ensure we aren't shooting the web through walls
 		int projectilePos = new Ballistica( pos, webPos, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID).collisionPos;
 		
-		if (webPos != enemy.pos && projectilePos == webPos && Dungeon.level.passable[webPos]){
+		if (webPos != enemy.pos && projectilePos == webPos && isValidCell(webPos)
+				&& Dungeon.level.passable[webPos]){
 			return webPos;
 		} else {
 			return -1;
@@ -214,9 +215,9 @@ public class Spinner extends Mob {
 			int leftPos = enemy.pos + PathFinder.CIRCLE8[left(i)];
 			int rightPos = enemy.pos + PathFinder.CIRCLE8[right(i)];
 			
-			if (Dungeon.level.passable[leftPos]) applyWebToCell(leftPos);
-			if (Dungeon.level.passable[webPos])  applyWebToCell(webPos);
-			if (Dungeon.level.passable[rightPos])applyWebToCell(rightPos);
+			if (isValidCell(leftPos) && Dungeon.level.passable[leftPos]) applyWebToCell(leftPos);
+			if (isValidCell(webPos) && Dungeon.level.passable[webPos])  applyWebToCell(webPos);
+			if (isValidCell(rightPos) && Dungeon.level.passable[rightPos]) applyWebToCell(rightPos);
 			
 			webCoolDown = chessUnit != null
 					? chessCastCooldown(chessUnit.star >= 3 ? 4 : chessUnit.star == 2 ? 5 : 6)
@@ -231,6 +232,15 @@ public class Spinner extends Mob {
 
 	protected void applyWebToCell(int cell){
 		GameScene.add(Blob.seed(cell, 20, Web.class));
+	}
+
+	/**
+	 * Web spread can target a neighbour outside the map when the enemy stands on
+	 * the outer ring.  Keep every derived cell behind the same bounds check before
+	 * indexing passable/solid/openSpace arrays.
+	 */
+	private static boolean isValidCell(int cell){
+		return Dungeon.level != null && cell >= 0 && cell < Dungeon.level.length();
 	}
 	
 	private int left(int direction){
